@@ -2,7 +2,11 @@
   <UiPanel icon="list" :title="t.playlist_title">
     <template v-if="tracks.length > 0" #actions>
       <span class="panel-badge">
-        {{ tracks.length }} {{ tracks.length === 1 ? 'Track' : 'Tracks' }}
+        {{
+          tracks.length === 1
+            ? t.player_track_one
+            : t.player_tracks_count.replace('{count}', String(tracks.length))
+        }}
       </span>
     </template>
 

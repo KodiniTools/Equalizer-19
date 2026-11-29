@@ -274,3 +274,29 @@ async function captureDownloadBlob(rec: ReturnType<typeof useOutputRecorder>): P
   assert.ok(blob, 'download produced a blob')
   return blob
 }
+
+test('without WebM support WAV is the default and WebM cannot be selected', () => {
+  vi.stubGlobal('MediaRecorder', { isTypeSupported: () => false })
+  try {
+    const rec = useOutputRecorder()
+    assert.equal(rec.webmSupported, false)
+    assert.equal(rec.recordingFormat.value, 'wav')
+    rec.setFormat('webm')
+    assert.equal(rec.recordingFormat.value, 'wav')
+  } finally {
+    vi.unstubAllGlobals()
+  }
+  // No MediaRecorder at all (node): same result
+  assert.equal(useOutputRecorder().recordingFormat.value, 'wav')
+})
+
+test('with WebM support WebM stays the default', () => {
+  vi.stubGlobal('MediaRecorder', { isTypeSupported: () => true })
+  try {
+    const rec = useOutputRecorder()
+    assert.equal(rec.webmSupported, true)
+    assert.equal(rec.recordingFormat.value, 'webm')
+  } finally {
+    vi.unstubAllGlobals()
+  }
+})

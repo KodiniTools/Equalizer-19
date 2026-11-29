@@ -69,8 +69,13 @@
 
   function confirmSavePreset(name: string): void {
     const gains = localBands.value.map((b) => b.gain)
-    selectedPreset.value = addPreset(name, gains).id
+    const preset = addPreset(name, gains)
     showSaveForm.value = false
+    if (!preset) {
+      notify(t.value.eq_preset_save_failed, 'error', 6000)
+      return
+    }
+    selectedPreset.value = preset.id
     notify(t.value.eq_preset_saved.replace('{name}', name), 'success')
   }
 

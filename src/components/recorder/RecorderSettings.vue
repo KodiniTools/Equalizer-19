@@ -57,8 +57,10 @@
       startDelay: number
       idle?: boolean
       hasRecording?: boolean
+      /** false: the browser cannot record WebM, the option is disabled */
+      webmSupported?: boolean
     }>(),
-    { idle: true, hasRecording: false }
+    { idle: true, hasRecording: false, webmSupported: true }
   )
 
   const emit = defineEmits<{
@@ -71,7 +73,12 @@
 
   const formatOptions = computed<UiSegmentedOption<string>[]>(() => [
     { value: 'wav', label: 'WAV', title: t.value.rec_format_wav },
-    { value: 'webm', label: 'WebM', title: t.value.rec_format_webm },
+    {
+      value: 'webm',
+      label: 'WebM',
+      title: props.webmSupported ? t.value.rec_format_webm : t.value.rec_format_webm_unsupported,
+      disabled: !props.webmSupported,
+    },
   ])
 
   const bitDepthOptions = computed<UiSegmentedOption<number>[]>(() =>

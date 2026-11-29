@@ -9,6 +9,7 @@
       :start-delay="startDelay"
       :idle="!isRecording && !isCounting"
       :has-recording="hasRecording"
+      :webm-supported="webmSupported"
       @update:format="setFormat"
       @update:bit-depth="setBitDepth"
       @update:start-delay="setStartDelay"
@@ -51,11 +52,19 @@
       @close="showDownloadDialog = false"
       @confirm="handleConfirmDownload"
     />
+
+    <!-- Rückfrage, bevor eine ungespeicherte Aufnahme verloren geht -->
+    <DiscardDialog
+      :show="discardPrompt !== null"
+      @keep="answerDiscard(false)"
+      @discard="answerDiscard(true)"
+    />
   </div>
 </template>
 
 <script setup lang="ts">
-  import { ref } from 'vue'
+  import { ref, onMounted, onBeforeUnmount } from 'vue'
+  import { onBeforeRouteLeave } from 'vue-router'
   import AppIcon from './AppIcon.vue'
   import { useOutputRecorder } from '../composables/useOutputRecorder'
   import { useCountdown, START_DELAYS } from '../composables/useCountdown'
@@ -64,6 +73,7 @@
   import RecorderButtons from './recorder/RecorderButtons.vue'
   import DownloadDialog from './recorder/DownloadDialog.vue'
   import CountdownOverlay from './recorder/CountdownOverlay.vue'
+  import DiscardDialog from './recorder/DiscardDialog.vue'
   import { useAudioEngineStore } from '../stores/audioEngine'
   import { useToastStore } from '../stores/toast'
   import { injectI18n } from '../composables/useI18n'
@@ -81,6 +91,7 @@
     isRecording,
     isPaused,
     recordingFormat,
+    webmSupported,
     bitDepth,
     bitDepths,
     hasRecording,
@@ -95,6 +106,7 @@
     setFormat,
     setBitDepth,
     discardRecording,
+    cleanup: cleanupRecorder,
   } = useOutputRecorder()
 
   setAudioEngine(audioEngine)
@@ -137,6 +149,9 @@
   // Record button: start right away or after the chosen countdown
   function handleStartRecording(): void {
     errorMessage.value = ''
+    // The audio context may not exist yet (first click on the page lands here):
+    // create it inside this user gesture, so the recorder has something to tap
+    audioEngine.initAudioContext()
     startCountdown(startDelay.value, beginRecording)
   }
 
@@ -178,10 +193,54 @@
     }
   }
 
-  function handleNewRecording(): void {
+  async function handleNewRecording(): Promise<void> {
+    if (hasRecording.value && !(await confirmDiscard())) return
     discardRecording()
     errorMessage.value = ''
   }
+
+  // ---- Guard against losing an unsaved take ----
+  // Pending question of the discard dialog; resolves with true = discard.
+  const discardPrompt = ref<((discard: boolean) => void) | null>(null)
+
+  function confirmDiscard(): Promise<boolean> {
+    // A question already open is answered with "keep" before asking again
+    discardPrompt.value?.(false)
+    return new Promise((resolve) => {
+      discardPrompt.value = resolve
+    })
+  }
+
+  function answerDiscard(discard: boolean): void {
+    const resolve = discardPrompt.value
+    discardPrompt.value = null
+    resolve?.(discard)
+  }
+
+  /** A take that would be lost: running, paused or recorded but not saved yet. */
+  const hasUnsavedTake = (): boolean => isRecording.value || hasRecording.value
+
+  // In-app navigation (home, help links): ask first
+  onBeforeRouteLeave(async () => {
+    if (!hasUnsavedTake()) return true
+    return confirmDiscard()
+  })
+
+  // Reload / closing the tab: the browser shows its own confirmation
+  function onBeforeUnload(event: BeforeUnloadEvent): void {
+    if (!hasUnsavedTake()) return
+    event.preventDefault()
+    // Older browsers need returnValue set to show the prompt
+    event.returnValue = ''
+  }
+
+  onMounted(() => window.addEventListener('beforeunload', onBeforeUnload))
+  onBeforeUnmount(() => {
+    window.removeEventListener('beforeunload', onBeforeUnload)
+    answerDiscard(false)
+    // Leaving the page ends a running take so its nodes stop tapping the engine
+    cleanupRecorder()
+  })
 </script>
 
 <style scoped>

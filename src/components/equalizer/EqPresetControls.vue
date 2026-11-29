@@ -10,7 +10,7 @@
       :aria-label="t.a11y_eq_select_preset"
       @change="onChange"
     >
-      <option value="">Custom</option>
+      <option value="">{{ t.eq_preset_none }}</option>
       <optgroup :label="t.eq_builtin_group">
         <option v-for="(_, name) in EQ_PRESETS" :key="name" :value="name">{{ name }}</option>
       </optgroup>

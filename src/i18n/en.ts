@@ -106,7 +106,7 @@ const en: Record<TranslationKey, string> = {
   // General FAQ
   faq_q1: 'What is Equalizer 19?',
   faq_a1:
-    'Equalizer 19 is a professional audio processing application that runs entirely in your browser. It offers a 19-band parametric equalizer, a dynamics processor, and recording capabilities - all without installation or plugins.',
+    'Equalizer 19 is a professional audio processing application that runs entirely in your browser. It offers a 19-band equalizer, a dynamics processor, and recording capabilities - all without installation or plugins.',
   faq_q2: 'Is it free to use?',
   faq_a2:
     'Yes, Equalizer 19 is completely free to use. There are no hidden costs, no registration required, and no advertisements.',
@@ -120,7 +120,7 @@ const en: Record<TranslationKey, string> = {
     'The 19 bands are spaced logarithmically in roughly half-octave steps and cover the full audible range from 20 Hz to 20 kHz. Each band can be adjusted from -12 to +12 dB to precisely shape the sound character.',
   faq_eq_q2: 'What do the different presets do?',
   faq_eq_a2:
-    "The presets are preconfigured EQ curves for different music genres. 'Rock' emphasizes mids and highs, 'Bass Boost' enhances low frequencies, 'V-Shape' boosts bass and treble while cutting mids. You can save your own settings as a preset via the save icon; they are kept in your browser.",
+    "The presets are preconfigured EQ curves for different music genres. 'Rock' emphasizes bass and highs, 'Bass Boost' enhances low frequencies, 'V-Shape' boosts bass and treble while cutting mids. You can save your own settings as a preset via the save icon; they are kept in your browser.",
   faq_eq_q3: 'What does the Bypass button do?',
   faq_eq_a3:
     'The Bypass button temporarily bypasses the equalizer, allowing you to hear the difference between processed and unprocessed audio. This is useful for checking your settings.',
@@ -145,7 +145,7 @@ const en: Record<TranslationKey, string> = {
     'Yes! Recording happens after the complete audio processing chain - all your EQ adjustments and compressor settings will be included in the recorded audio. This applies to the playlist as well as to the audio input (line-in, microphone, PC audio): whatever you change on the equalizer while recording is captured from that moment on.',
   faq_rec_q3: "Why don't I hear anything during recording?",
   faq_rec_a3:
-    'Make sure an audio file is loaded and playing. The recording captures the audio output - if nothing is playing, nothing will be recorded.',
+    'The recording captures the processed output; if nothing plays, silence is recorded. With the playlist a track must be playing, because recording does not start playback by itself. With the audio input the input must be started. There, “Monitor” is off by default: the recording still runs, you just do not hear it. “Mute” in the player bar also only silences the speakers; the recording keeps running. The OUT level meter shows whether a signal arrives.',
   faq_rec_q4: 'Where is my recording saved?',
   faq_rec_a4:
     'When saving, you choose a file name. In browsers that support it (e.g. Chrome and Edge on desktop) you can also pick the target folder; otherwise the file goes to your browser’s default download folder.',
@@ -154,7 +154,7 @@ const en: Record<TranslationKey, string> = {
     'Yes. Next to WAV/WebM in the player bar you choose the start delay: instant, 3, 5 or 10 seconds. After clicking the record button a clearly visible countdown runs in the middle of the screen; the app stays usable, so you can still start playback, for example. Cancel with “Cancel countdown”, a click on the seconds display in the bar or the Esc key. Your choice is remembered.',
   faq_rec_q6: 'Is there an offline export?',
   faq_rec_a6:
-    'Yes, for tracks from the playlist. Select the track, set the equalizer and compressor, and click “Offline export” in the playlist card. The app renders the track with the current settings (equalizer, compressor, master volume) faster than it would play and saves it as WAV with 16, 24 or 32-bit float. Nothing is played through the speakers, and playback and recording are not affected. The settings apply as they are when you click “Save”. Live inputs (microphone, line-in, PC sound) cannot be pre-rendered; the normal recording stays for those. Tracks up to 20 minutes long are supported.',
+    'Yes, for tracks from the playlist. Select the track, set the equalizer and compressor, and click “Offline export” in the playlist card. The app renders the track with the current settings (equalizer, compressor, player bar volume slider) faster than it would play and saves it as WAV with 16, 24 or 32-bit float. Nothing is played through the speakers, and playback and recording are not affected. The settings apply as they are when you click “Save”. Live inputs (microphone, line-in, PC sound) cannot be pre-rendered; the normal recording stays for those. Tracks up to 20 minutes long are supported.',
 
   // Technical FAQ
   faq_tech_q1: 'Which browsers are supported?',
@@ -233,11 +233,18 @@ const en: Record<TranslationKey, string> = {
   player_repeat_off: 'Repeat off',
   player_repeat_all: 'Repeat all',
   player_repeat_one: 'Repeat one',
+  player_seek_hint: 'Click to jump to this position',
+  player_tracks_count: '{count} tracks',
+  player_track_one: '1 track',
+  player_error_file:
+    'Your browser cannot play this file. Please choose another file or convert it first.',
+  player_error_play: 'Playback could not be started. Please click Play again.',
 
   // Recording
   rec_format_label: 'Recording format',
   rec_format_wav: 'WAV (Uncompressed, lossless)',
   rec_format_webm: 'WebM (Compressed, Opus)',
+  rec_format_webm_unsupported: 'This browser does not support WebM recording – please use WAV',
   rec_bit_depth: 'WAV bit depth',
   rec_bit_16: '16-bit PCM (CD quality)',
   rec_bit_24: '24-bit PCM (studio quality)',
@@ -257,6 +264,10 @@ const en: Record<TranslationKey, string> = {
   rec_error_start: 'Failed to start',
   rec_error_start_long: 'Failed to start recording',
   rec_download_failed: 'Download failed',
+  rec_discard_title: 'Discard recording?',
+  rec_discard_text: 'Your recording has not been saved yet. If you continue, it will be lost.',
+  rec_discard_keep: 'Keep',
+  rec_discard_confirm: 'Discard',
 
   // Download dialog
   // Offline export
@@ -265,7 +276,7 @@ const en: Record<TranslationKey, string> = {
     'Render the selected track as WAV with the current settings, faster than real time',
   export_title: 'Offline export as WAV',
   export_intro:
-    'The track is rendered with the current equalizer, compressor and master volume settings, faster than it would play. Nothing is played through the speakers.',
+    'The track is rendered with the current equalizer, compressor and volume slider settings, faster than it would play. Nothing is played through the speakers.',
   export_running: 'Rendering …',
   export_suffix: 'processed',
   export_error_too_long: 'The track is too long to export (maximum {n} minutes).',
@@ -284,6 +295,7 @@ const en: Record<TranslationKey, string> = {
   // Equalizer
   eq_builtin_group: 'Built-in',
   eq_custom_group: 'My Presets',
+  eq_preset_none: 'Custom',
   eq_preset_delete: 'Delete preset',
   eq_preset_save_title: 'Save as preset',
   eq_save: 'Save',
@@ -292,6 +304,7 @@ const en: Record<TranslationKey, string> = {
   eq_preset_saved: '"{name}" saved',
   eq_preset_deleted: '"{name}" deleted',
   eq_preset_applied: '"{name}" applied',
+  eq_preset_save_failed: 'The preset could not be saved. Browser storage is full or blocked.',
   eq_bypassed: 'Equalizer bypassed',
   eq_active: 'Equalizer enabled',
   eq_reset_done: 'Equalizer reset',

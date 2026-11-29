@@ -32,7 +32,7 @@
     <div
       class="sp-progress"
       :class="{ disabled: !hasTrack }"
-      :title="hasTrack ? t.player_vol_hint : ''"
+      :title="hasTrack ? t.player_seek_hint : ''"
       @click="handleProgressClick"
     >
       <div class="sp-progress-bar">
@@ -65,9 +65,7 @@
           <span class="track-time">{{ formattedCurrentTime }} / {{ formattedDuration }}</span>
         </div>
         <div v-else class="track-info empty">
-          <span class="track-name">{{
-            hasPlaylist ? tracks.length + ' Tracks' : t.player_no_file
-          }}</span>
+          <span class="track-name">{{ hasPlaylist ? trackCountLabel : t.player_no_file }}</span>
         </div>
       </div>
 
@@ -95,7 +93,7 @@
 </template>
 
 <script setup lang="ts">
-  import { ref, inject, onMounted, onBeforeUnmount } from 'vue'
+  import { ref, computed, inject, watch, onMounted, onBeforeUnmount } from 'vue'
   import AppIcon from './AppIcon.vue'
   import { useFileDrop } from '../composables/useFileDrop'
   import { type InputSourceApi } from '../composables/useInputSource'
@@ -150,7 +148,23 @@
   })
 
   const { tracks, currentTrack, hasTrack, hasPlaylist } = storeToRefs(playlistStore)
-  const { progress, formattedCurrentTime, formattedDuration } = storeToRefs(audioPlayer)
+  const { progress, formattedCurrentTime, formattedDuration, error } = storeToRefs(audioPlayer)
+
+  const trackCountLabel = computed(() =>
+    tracks.value.length === 1
+      ? t.value.player_track_one
+      : t.value.player_tracks_count.replace('{count}', String(tracks.value.length))
+  )
+
+  // Playback errors (unplayable file, playback refused) are shown as a toast
+  watch(error, (err) => {
+    if (!err) return
+    notify(
+      err.code === 'file' ? t.value.player_error_file : t.value.player_error_play,
+      'error',
+      6000
+    )
+  })
   const { addFiles, play, seekToPercent } = audioPlayer
 
   // ---- File selection / drag & drop ----

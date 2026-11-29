@@ -6,6 +6,20 @@ import { useAudioEngineStore } from './audioEngine'
 import { usePlaylistStore, createTrack, type Track } from './playlist'
 
 /**
+ * Why playback failed: 'file' = the browser cannot decode or open the file,
+ * 'play' = starting playback failed for another reason. A new object per
+ * failure, so watchers also see the same error twice in a row.
+ */
+export type PlayerErrorCode = 'file' | 'play'
+export interface PlayerError {
+  code: PlayerErrorCode
+  id: number
+}
+
+/** MediaError.MEDIA_ERR_ABORTED: the user (or a new src) aborted loading – no real error. */
+const MEDIA_ERR_ABORTED = 1
+
+/**
  * Player: Wiedergabe (HTMLAudioElement), Position und Lautstärke. Hängt sich
  * über den Audio-Engine-Store in die Verarbeitungskette ein. Die Liste selbst
  * liegt im Playlist-Store; die Listenoperationen hier (addFiles, removeTrack,
@@ -23,7 +37,12 @@ export const usePlayerStore = defineStore('player', () => {
   const volume = ref(0.8)
   const isMuted = ref(false)
   const isLoading = ref(false)
-  const error = ref<string | null>(null)
+  const error = ref<PlayerError | null>(null)
+  let errorSeq = 0
+
+  function reportError(code: PlayerErrorCode): void {
+    error.value = { code, id: ++errorSeq }
+  }
 
   // Audio Elements
   const audioElement = ref<HTMLAudioElement | null>(null)
@@ -52,6 +71,7 @@ export const usePlayerStore = defineStore('player', () => {
         audio.addEventListener(event, handler)
       }
       audioElement.value = audio
+      syncElementVolume()
     }
   }
 
@@ -93,6 +113,7 @@ export const usePlayerStore = defineStore('player', () => {
         mediaElementSource = audioEngineRef.audioContext.createMediaElementSource(
           audioElement.value
         )
+        syncElementVolume()
       } catch (e) {
         console.error('❌ Failed to create MediaElementSource:', e)
         return false
@@ -142,9 +163,12 @@ export const usePlayerStore = defineStore('player', () => {
   }
 
   function handleError(e: Event): void {
-    console.error('Audio playback error:', e)
-    error.value = 'Fehler beim Abspielen der Datei'
+    const mediaError = audioElement.value?.error
     isLoading.value = false
+    // An aborted load (e.g. switching tracks quickly) is no playback error
+    if (mediaError?.code === MEDIA_ERR_ABORTED) return
+    console.error('Audio playback error:', e, mediaError)
+    reportError('file')
     isPlaying.value = false
   }
 
@@ -172,18 +196,33 @@ export const usePlayerStore = defineStore('player', () => {
     ['playing', handlePlaying],
   ]
 
-  // Watch volume changes
-  watch(volume, (newVolume) => {
-    if (audioElement.value) {
-      audioElement.value.volume = isMuted.value ? 0 : newVolume
-    }
+  // The volume slider drives the engine's master gain, so it acts on file
+  // playback, live inputs, recordings and the offline export alike. The media
+  // element itself always plays at full volume into the chain.
+  watch(
+    volume,
+    (newVolume) => {
+      audioEngineRef.setOutputVolume(newVolume)
+      syncElementVolume()
+    },
+    { immediate: true }
+  )
+
+  // Mute silences the speakers only; a running recording keeps the sound
+  watch(isMuted, (muted) => {
+    audioEngineRef.setSpeakerMuted(muted)
+    syncElementVolume()
   })
 
-  watch(isMuted, (muted) => {
-    if (audioElement.value) {
-      audioElement.value.volume = muted ? 0 : volume.value
-    }
-  })
+  /**
+   * Fallback without Web Audio: if the element could not be routed through the
+   * chain, it plays straight to the speakers and the slider sets its volume.
+   */
+  function syncElementVolume(): void {
+    const audio = audioElement.value
+    if (!audio) return
+    audio.volume = mediaElementSource ? 1 : isMuted.value ? 0 : volume.value
+  }
 
   // ---- Playlist operations that touch playback ----
   function addFiles(files: Iterable<File> | ArrayLike<File>): Track[] {
@@ -238,7 +277,7 @@ export const usePlayerStore = defineStore('player', () => {
       return true
     } catch (err) {
       console.error('Error loading track:', err)
-      error.value = 'Fehler beim Laden der Datei'
+      reportError('file')
       isLoading.value = false
       return false
     }
@@ -281,9 +320,13 @@ export const usePlayerStore = defineStore('player', () => {
       isPaused.value = false
       error.value = null
     } catch (err) {
-      console.error('Error playing audio:', err)
-      error.value = 'Fehler beim Abspielen'
       isPlaying.value = false
+      const name = err instanceof DOMException ? err.name : ''
+      // AbortError: play() was interrupted by loading another track – not a failure
+      if (name === 'AbortError') return
+      console.error('Error playing audio:', err)
+      // NotSupportedError: the file cannot be played (same message as the 'error' event)
+      reportError(name === 'NotSupportedError' ? 'file' : 'play')
     }
   }
 

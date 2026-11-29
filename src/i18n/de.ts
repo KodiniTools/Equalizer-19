@@ -112,7 +112,7 @@ const de = {
   // General FAQ
   faq_q1: 'Was ist Equalizer 19?',
   faq_a1:
-    'Equalizer 19 ist eine professionelle Audio-Processing-Anwendung, die vollständig im Browser läuft. Sie bietet einen 19-Band parametrischen Equalizer, einen Dynamics Processor und Aufnahmefunktionen - alles ohne Installation oder Plugins.',
+    'Equalizer 19 ist eine professionelle Audio-Processing-Anwendung, die vollständig im Browser läuft. Sie bietet einen 19-Band-Equalizer, einen Dynamics Processor und Aufnahmefunktionen - alles ohne Installation oder Plugins.',
   faq_q2: 'Ist die Nutzung kostenlos?',
   faq_a2:
     'Ja, Equalizer 19 ist vollkommen kostenlos nutzbar. Es gibt keine versteckten Kosten, keine Registrierung erforderlich und keine Werbung.',
@@ -126,7 +126,7 @@ const de = {
     'Die 19 Bänder sind logarithmisch in etwa Halboktav-Schritten verteilt und decken den gesamten Hörbereich von 20 Hz bis 20 kHz ab. Jedes Band kann um -12 bis +12 dB angepasst werden, um die Klangcharakteristik präzise zu formen.',
   faq_eq_q2: 'Was bewirken die verschiedenen Presets?',
   faq_eq_a2:
-    "Die Presets sind vorkonfigurierte EQ-Kurven für verschiedene Musikgenres. 'Rock' betont Mitten und Höhen, 'Bass Boost' verstärkt tiefe Frequenzen, 'V-Shape' hebt Bässe und Höhen an, während Mitten abgesenkt werden. Eigene Einstellungen kannst du über das Speichern-Symbol als Preset sichern; sie bleiben im Browser erhalten.",
+    "Die Presets sind vorkonfigurierte EQ-Kurven für verschiedene Musikgenres. 'Rock' betont Bässe und Höhen, 'Bass Boost' verstärkt tiefe Frequenzen, 'V-Shape' hebt Bässe und Höhen an, während Mitten abgesenkt werden. Eigene Einstellungen kannst du über das Speichern-Symbol als Preset sichern; sie bleiben im Browser erhalten.",
   faq_eq_q3: 'Was macht der Bypass-Button?',
   faq_eq_a3:
     'Der Bypass-Button umgeht den Equalizer vorübergehend, sodass du den Unterschied zwischen bearbeitetem und unbearbeitetem Audio hören kannst. Das ist nützlich, um deine Einstellungen zu überprüfen.',
@@ -151,7 +151,7 @@ const de = {
     'Ja! Die Aufnahme erfolgt am Ende der kompletten Verarbeitungskette – alle deine EQ-Anpassungen und Kompressor-Einstellungen sind im aufgenommenen Audio enthalten. Das gilt für die Playlist genauso wie für den Audio-Eingang (Line-In, Mikrofon, PC-Ton): Was du während der Aufnahme am Equalizer änderst, wird ab diesem Moment mit aufgenommen.',
   faq_rec_q3: 'Warum höre ich nichts während der Aufnahme?',
   faq_rec_a3:
-    'Stell sicher, dass eine Audiodatei geladen ist und abgespielt wird. Die Aufnahme nimmt den Audio-Ausgang auf – wenn nichts abgespielt wird, wird auch nichts aufgenommen.',
+    'Die Aufnahme nimmt den bearbeiteten Ausgang auf; läuft nichts, wird Stille aufgenommen. Bei der Playlist muss ein Titel abspielen, denn die Aufnahme startet die Wiedergabe nicht selbst. Beim Audio-Eingang muss der Eingang gestartet sein. Dort ist „Mithören“ standardmäßig aus: Die Aufnahme läuft trotzdem, du hörst sie nur nicht. Auch „Stummschalten“ in der Player-Leiste schaltet nur die Lautsprecher stumm, die Aufnahme läuft weiter. Ob Signal ankommt, zeigt das Pegel-Meter OUT.',
   faq_rec_q4: 'Wo wird meine Aufnahme gespeichert?',
   faq_rec_a4:
     'Beim Speichern vergibst du einen Dateinamen. In Browsern, die es unterstützen (z. B. Chrome und Edge am Desktop), wählst du zusätzlich den Zielordner; sonst landet die Datei im Standard-Download-Ordner deines Browsers.',
@@ -160,7 +160,7 @@ const de = {
     'Ja. Neben WAV/WebM in der Player-Leiste wählst du die Startverzögerung: sofort, 3, 5 oder 10 Sekunden. Nach einem Klick auf den Aufnahme-Knopf läuft ein gut sichtbarer Countdown in der Mitte des Bildschirms; die App bleibt dabei bedienbar, sodass du zum Beispiel noch die Wiedergabe starten kannst. Mit „Countdown abbrechen“, einem Klick auf die Sekundenanzeige in der Leiste oder der Esc-Taste brichst du ab. Deine Wahl bleibt gespeichert.',
   faq_rec_q6: 'Gibt es einen Offline-Export?',
   faq_rec_a6:
-    'Ja, für Titel aus der Playlist. Wähle den Titel, stelle Equalizer und Kompressor ein und klicke in der Playlist-Karte auf „Offline-Export“. Die App rechnet den Titel mit den aktuellen Einstellungen (Equalizer, Kompressor, Master-Lautstärke) schneller, als er abgespielt würde, und speichert ihn als WAV mit 16, 24 oder 32 Bit Float. Dabei läuft nichts über die Lautsprecher, und Wiedergabe und Aufnahme bleiben unberührt. Die Einstellungen gelten so, wie sie beim Klick auf „Speichern“ sind. Live-Eingänge (Mikrofon, Line-In, PC-Ton) lassen sich nicht vorausrechnen, dafür bleibt die normale Aufnahme. Titel bis 20 Minuten Länge werden unterstützt.',
+    'Ja, für Titel aus der Playlist. Wähle den Titel, stelle Equalizer und Kompressor ein und klicke in der Playlist-Karte auf „Offline-Export“. Die App rechnet den Titel mit den aktuellen Einstellungen (Equalizer, Kompressor, Lautstärkeregler der Player-Leiste) schneller, als er abgespielt würde, und speichert ihn als WAV mit 16, 24 oder 32 Bit Float. Dabei läuft nichts über die Lautsprecher, und Wiedergabe und Aufnahme bleiben unberührt. Die Einstellungen gelten so, wie sie beim Klick auf „Speichern“ sind. Live-Eingänge (Mikrofon, Line-In, PC-Ton) lassen sich nicht vorausrechnen, dafür bleibt die normale Aufnahme. Titel bis 20 Minuten Länge werden unterstützt.',
 
   // Technical FAQ
   faq_tech_q1: 'Welche Browser werden unterstützt?',
@@ -239,11 +239,19 @@ const de = {
   player_repeat_off: 'Wiederholung aus',
   player_repeat_all: 'Alle wiederholen',
   player_repeat_one: 'Titel wiederholen',
+  player_seek_hint: 'Klicken, um zu dieser Stelle zu springen',
+  player_tracks_count: '{count} Tracks',
+  player_track_one: '1 Track',
+  player_error_file:
+    'Diese Datei kann dein Browser nicht abspielen. Wähle eine andere Datei oder wandle sie zuerst um.',
+  player_error_play: 'Die Wiedergabe konnte nicht gestartet werden. Klicke erneut auf Abspielen.',
 
   // Recording
   rec_format_label: 'Aufnahmeformat',
   rec_format_wav: 'WAV (Unkomprimiert, verlustfrei)',
   rec_format_webm: 'WebM (Komprimiert, Opus)',
+  rec_format_webm_unsupported:
+    'WebM-Aufnahme wird von diesem Browser nicht unterstützt – bitte WAV verwenden',
   rec_bit_depth: 'Bit-Tiefe der WAV-Datei',
   rec_bit_16: '16 Bit PCM (CD-Qualität)',
   rec_bit_24: '24 Bit PCM (Studio-Qualität)',
@@ -263,6 +271,11 @@ const de = {
   rec_error_start: 'Fehler beim Starten',
   rec_error_start_long: 'Fehler beim Starten der Aufnahme',
   rec_download_failed: 'Download fehlgeschlagen',
+  rec_discard_title: 'Aufnahme verwerfen?',
+  rec_discard_text:
+    'Deine Aufnahme ist noch nicht gespeichert. Wenn du fortfährst, geht sie verloren.',
+  rec_discard_keep: 'Behalten',
+  rec_discard_confirm: 'Verwerfen',
 
   // Download dialog
   // Offline export
@@ -271,7 +284,7 @@ const de = {
     'Gewählten Titel mit den aktuellen Einstellungen schneller als in Echtzeit als WAV berechnen',
   export_title: 'Offline-Export als WAV',
   export_intro:
-    'Der Titel wird mit den aktuellen Einstellungen von Equalizer, Kompressor und Master-Lautstärke berechnet, schneller als er abgespielt würde. Dabei läuft nichts über die Lautsprecher.',
+    'Der Titel wird mit den aktuellen Einstellungen von Equalizer, Kompressor und Lautstärkeregler berechnet, schneller als er abgespielt würde. Dabei läuft nichts über die Lautsprecher.',
   export_running: 'Wird berechnet …',
   export_suffix: 'bearbeitet',
   export_error_too_long: 'Der Titel ist zu lang für den Export (maximal {n} Minuten).',
@@ -291,6 +304,7 @@ const de = {
   // Equalizer
   eq_builtin_group: 'Integriert',
   eq_custom_group: 'Eigene Presets',
+  eq_preset_none: 'Benutzerdefiniert',
   eq_preset_delete: 'Preset löschen',
   eq_preset_save_title: 'Einstellung als Preset speichern',
   eq_save: 'Speichern',
@@ -299,6 +313,8 @@ const de = {
   eq_preset_saved: '"{name}" gespeichert',
   eq_preset_deleted: '"{name}" gelöscht',
   eq_preset_applied: '"{name}" angewendet',
+  eq_preset_save_failed:
+    'Preset konnte nicht gespeichert werden. Der Browser-Speicher ist voll oder gesperrt.',
   eq_bypassed: 'Equalizer deaktiviert',
   eq_active: 'Equalizer aktiviert',
   eq_reset_done: 'Equalizer zurückgesetzt',
