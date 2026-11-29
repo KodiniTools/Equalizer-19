@@ -29,6 +29,18 @@ export interface AudioNodes {
 
 type AudioContextCtor = new () => AudioContext
 
+/**
+ * Master gain at full volume (slider at 100 %). Below 1 to keep headroom after
+ * EQ boosts; the default volume of 80 % gives the former fixed gain of 0.7.
+ */
+export const MASTER_GAIN_AT_FULL_VOLUME = 0.875
+
+/** Master gain for a volume slider value (0…1, clamped). */
+export function masterGainForVolume(volume: number): number {
+  const v = Number.isFinite(volume) ? Math.max(0, Math.min(1, volume)) : 0
+  return v * MASTER_GAIN_AT_FULL_VOLUME
+}
+
 /** Safari < 14.1 only has the prefixed constructor. */
 function audioContextCtor(): AudioContextCtor {
   const w = window as Window & { webkitAudioContext?: AudioContextCtor }
@@ -66,8 +78,9 @@ export const useAudioEngineStore = defineStore('audioEngine', () => {
   // Dynamics Settings (moderate defaults to prevent clipping)
   const dynamics = reactive<DynamicsSettings>({ ...DEFAULT_DYNAMICS })
 
-  // Master Gain (reduced to prevent clipping)
-  const masterGain = ref(0.7)
+  // Master Gain, set by the volume slider (see setOutputVolume); acts on
+  // playback, live inputs, recordings and the offline export alike
+  const masterGain = ref(masterGainForVolume(0.8))
 
   // EQ Bypass
   const eqBypass = ref(false)
@@ -77,6 +90,14 @@ export const useAudioEngineStore = defineStore('audioEngine', () => {
 
   // Speaker monitoring (playback is always monitored; live inputs may mute it)
   const monitorEnabled = ref(true)
+
+  // Mute button: silences the speakers only; recording and meters keep running
+  const speakerMuted = ref(false)
+
+  /** Gain of the speaker output: 1 unless monitoring is off or muted. */
+  function monitorGainValue(): number {
+    return monitorEnabled.value && !speakerMuted.value ? 1 : 0
+  }
 
   /**
    * Initialize Audio Context and create audio nodes
@@ -113,7 +134,7 @@ export const useAudioEngineStore = defineStore('audioEngine', () => {
 
       // Monitor (speaker output) gain – muted for live inputs to avoid feedback
       const monitor = markRaw(ctx.createGain())
-      monitor.gain.value = monitorEnabled.value ? 1 : 0
+      monitor.gain.value = monitorGainValue()
       monitor.connect(ctx.destination)
       monitorNode.value = monitor
 
@@ -329,17 +350,36 @@ export const useAudioEngineStore = defineStore('audioEngine', () => {
   }
 
   /**
-   * Mute / unmute the speaker output without affecting recording and meters
+   * Set the master gain from the volume slider (0…1)
    */
-  function setMonitorEnabled(enabled: boolean): void {
-    monitorEnabled.value = !!enabled
+  function setOutputVolume(volume: number): void {
+    updateMasterGain(masterGainForVolume(volume))
+  }
+
+  function applyMonitorGain(): void {
     if (monitorNode.value && audioContext.value) {
       monitorNode.value.gain.setTargetAtTime(
-        monitorEnabled.value ? 1 : 0,
+        monitorGainValue(),
         audioContext.value.currentTime,
         0.015
       )
     }
+  }
+
+  /**
+   * Mute / unmute the speaker output without affecting recording and meters
+   */
+  function setMonitorEnabled(enabled: boolean): void {
+    monitorEnabled.value = !!enabled
+    applyMonitorGain()
+  }
+
+  /**
+   * Mute button: silence / restore the speakers (recording and meters unaffected)
+   */
+  function setSpeakerMuted(muted: boolean): void {
+    speakerMuted.value = !!muted
+    applyMonitorGain()
   }
 
   /**
@@ -453,6 +493,7 @@ export const useAudioEngineStore = defineStore('audioEngine', () => {
     eqBypass,
     dynamicsEnabled,
     monitorEnabled,
+    speakerMuted,
 
     // Methods
     initAudioContext,
@@ -465,7 +506,9 @@ export const useAudioEngineStore = defineStore('audioEngine', () => {
     updateDynamics,
     toggleDynamics,
     updateMasterGain,
+    setOutputVolume,
     setMonitorEnabled,
+    setSpeakerMuted,
     getFrequencyData,
     getTimeDomainData,
     getInputLevel,

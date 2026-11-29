@@ -19,6 +19,17 @@ const TIMER_TICK_MS = 250
 
 export type RecordingFormat = 'wav' | 'webm'
 
+const WEBM_MIME_TYPE = 'audio/webm;codecs=opus'
+
+/** Whether this browser can record WebM/Opus with MediaRecorder (Safari often cannot). */
+export function isWebmRecordingSupported(): boolean {
+  try {
+    return typeof MediaRecorder !== 'undefined' && MediaRecorder.isTypeSupported(WEBM_MIME_TYPE)
+  } catch {
+    return false
+  }
+}
+
 /** The part of the audio engine store the recorder taps. */
 export interface RecorderEngine {
   audioContext: AudioContext | null
@@ -53,7 +64,9 @@ export function useOutputRecorder() {
   const isPaused = ref(false)
   const recordedChunks = ref<Blob[]>([]) // WebM blobs
   const mediaRecorder = ref<MediaRecorder | null>(null)
-  const recordingFormat = ref<RecordingFormat>('webm')
+  // WebM stays the default where the browser can record it, otherwise WAV
+  const webmSupported = isWebmRecordingSupported()
+  const recordingFormat = ref<RecordingFormat>(webmSupported ? 'webm' : 'wav')
   const bitDepth = ref<WavBitDepth>(loadBitDepth())
   const recordingTime = ref(0)
   const pcmFrames = ref(0) // recorded PCM frames (reactive counter only)
@@ -234,9 +247,8 @@ export function useOutputRecorder() {
   // WebM: MediaRecorder
   // ---------------------------------------------------------------------------
   function startWebmCapture(audioContext: AudioContext, sourceNode: AudioNode): boolean {
-    const mimeType = 'audio/webm;codecs=opus'
-    if (typeof MediaRecorder === 'undefined' || !MediaRecorder.isTypeSupported(mimeType))
-      return false
+    const mimeType = WEBM_MIME_TYPE
+    if (!isWebmRecordingSupported()) return false
 
     webmDestination = audioContext.createMediaStreamDestination()
     sourceNode.connect(webmDestination)
@@ -372,6 +384,7 @@ export function useOutputRecorder() {
   function setFormat(format: string): void {
     if (isRecording.value) return
     if (format !== 'wav' && format !== 'webm') return
+    if (format === 'webm' && !webmSupported) return
     recordingFormat.value = format
     resetBuffers()
   }
@@ -403,6 +416,7 @@ export function useOutputRecorder() {
     isRecording,
     isPaused,
     recordingFormat,
+    webmSupported,
     bitDepth,
     bitDepths: WAV_BIT_DEPTHS,
     hasRecording,

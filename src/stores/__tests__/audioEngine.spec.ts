@@ -1,7 +1,11 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import { createPinia, setActivePinia } from 'pinia'
 import { isReactive, isRef } from 'vue'
-import { useAudioEngineStore } from '../audioEngine'
+import {
+  useAudioEngineStore,
+  masterGainForVolume,
+  MASTER_GAIN_AT_FULL_VOLUME,
+} from '../audioEngine'
 import { EQ_BAND_FREQUENCIES } from '../../utils/presets'
 
 // Minimal fake of the Web Audio API (plain objects, so Vue would proxy them)
@@ -9,7 +13,12 @@ function node() {
   return {
     connect() {},
     disconnect() {},
-    gain: { value: 1 },
+    gain: {
+      value: 1,
+      setTargetAtTime(v: number) {
+        this.value = v
+      },
+    },
     frequency: { value: 0 },
     Q: { value: 1 },
   }
@@ -17,6 +26,7 @@ function node() {
 
 class FakeAudioContext {
   state = 'running'
+  currentTime = 0
   destination = node()
   createAnalyser = () => node()
   createDynamicsCompressor = () => ({
@@ -76,5 +86,37 @@ describe('audioEngine store', () => {
     expect(engine.getGainReduction()).toBe(-4.2)
     engine.toggleDynamics()
     expect(engine.getGainReduction()).toBe(0)
+  })
+
+  it('Lautstärkeregler setzt die Ausgangsverstärkung (Standard 80 % = 0,7)', () => {
+    expect(masterGainForVolume(0.8)).toBeCloseTo(0.7)
+    expect(masterGainForVolume(1)).toBe(MASTER_GAIN_AT_FULL_VOLUME)
+    expect(masterGainForVolume(-1)).toBe(0)
+    expect(masterGainForVolume(Number.NaN)).toBe(0)
+
+    const engine = useAudioEngineStore()
+    expect(engine.masterGain).toBeCloseTo(0.7)
+    engine.initAudioContext()
+    engine.setOutputVolume(0.4)
+    expect(engine.masterGain).toBeCloseTo(0.35)
+  })
+
+  it('Stummschalten schaltet nur die Lautsprecher stumm, zusammen mit Mithören', () => {
+    const engine = useAudioEngineStore()
+    engine.initAudioContext()
+    const monitor = engine.monitorNode!
+    engine.setSpeakerMuted(true)
+    expect(monitor.gain.value).toBe(0)
+    // Master gain (recording tap) is untouched
+    expect(engine.masterGain).toBeCloseTo(0.7)
+    engine.setSpeakerMuted(false)
+    expect(monitor.gain.value).toBe(1)
+    engine.setMonitorEnabled(false)
+    expect(monitor.gain.value).toBe(0)
+    engine.setSpeakerMuted(true)
+    engine.setMonitorEnabled(true)
+    expect(monitor.gain.value).toBe(0)
+    engine.setSpeakerMuted(false)
+    expect(monitor.gain.value).toBe(1)
   })
 })

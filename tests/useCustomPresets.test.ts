@@ -26,6 +26,7 @@ test('add, find, remove and persist presets', () => {
   const { customPresets, addPreset, findPreset, removePreset } = useCustomPresets(storage)
 
   const preset = addPreset('Mine', [1, 2, 3])
+  assert.ok(preset)
   assert.equal(isCustomPresetId(preset.id), true)
   assert.deepEqual(findPreset(preset.id), preset)
   assert.deepEqual(JSON.parse(storage.data.get('eq19_custom_presets') ?? 'null'), [preset])
@@ -49,4 +50,26 @@ test('loadCustomPresets reads stored presets and tolerates corrupt data', () => 
   const empty = useCustomPresets(memoryStorage())
   empty.loadCustomPresets()
   assert.deepEqual(empty.customPresets.value, [])
+})
+
+test('addPreset returns null and keeps the list unchanged when storage fails', () => {
+  const failing = {
+    getItem: () => null,
+    setItem: () => {
+      throw new DOMException('quota', 'QuotaExceededError')
+    },
+  }
+  const original = console.error
+  console.error = () => {}
+  try {
+    const { customPresets, addPreset } = useCustomPresets(failing)
+    assert.equal(addPreset('Mine', [1]), null)
+    assert.equal(customPresets.value.length, 0)
+
+    const none = useCustomPresets(null)
+    assert.equal(none.addPreset('Mine', [1]), null)
+    assert.equal(none.customPresets.value.length, 0)
+  } finally {
+    console.error = original
+  }
 })

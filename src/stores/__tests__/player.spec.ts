@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createPinia, setActivePinia } from 'pinia'
 import { usePlayerStore } from '../player'
 import { usePlaylistStore } from '../playlist'
+import { useAudioEngineStore } from '../audioEngine'
 
 /** HTMLAudioElement-Ersatz: jsdom implementiert load/play nicht. */
 class FakeAudio {
@@ -10,6 +11,7 @@ class FakeAudio {
   paused = true
   currentTime = 0
   volume = 1
+  error: { code: number } | null = null
   listeners: Record<string, () => void> = {}
   constructor() {
     FakeAudio.instances.push(this)
@@ -118,5 +120,55 @@ describe('Player-Store', () => {
     expect(audio.volume).toBe(0)
     player.setVolume(2)
     expect(player.volume).toBe(1)
+  })
+
+  it('Lautstärkeregler und Stummschalten steuern die Audio-Engine', async () => {
+    const player = usePlayerStore()
+    const engine = useAudioEngineStore()
+    expect(engine.masterGain).toBeCloseTo(0.7)
+    player.setVolume(0.4)
+    await Promise.resolve()
+    expect(engine.masterGain).toBeCloseTo(0.35)
+    player.toggleMute()
+    await Promise.resolve()
+    expect(engine.speakerMuted).toBe(true)
+    expect(engine.masterGain).toBeCloseTo(0.35)
+  })
+
+  it('meldet nicht abspielbare Dateien, ignoriert aber abgebrochene Ladevorgänge', async () => {
+    const player = usePlayerStore()
+    player.addFiles(files(1))
+    const audio = FakeAudio.instances[0]
+
+    audio.error = { code: 1 } // MEDIA_ERR_ABORTED
+    audio.listeners.error()
+    expect(player.error).toBeNull()
+
+    audio.error = { code: 4 } // MEDIA_ERR_SRC_NOT_SUPPORTED
+    audio.listeners.error()
+    expect(player.error?.code).toBe('file')
+    const first = player.error
+
+    audio.listeners.error()
+    expect(player.error).not.toBe(first) // same error again is a new event
+  })
+
+  it('meldet eine verweigerte Wiedergabe, nicht aber einen Abbruch durch Titelwechsel', async () => {
+    const player = usePlayerStore()
+    player.addFiles(files(1))
+    const audio = FakeAudio.instances[0]
+
+    audio.play = () => Promise.reject(new DOMException('interrupted', 'AbortError'))
+    await player.play()
+    expect(player.error).toBeNull()
+
+    audio.play = () => Promise.reject(new DOMException('blocked', 'NotAllowedError'))
+    await player.play()
+    expect(player.error?.code).toBe('play')
+    expect(player.isPlaying).toBe(false)
+
+    audio.play = () => Promise.reject(new DOMException('format', 'NotSupportedError'))
+    await player.play()
+    expect(player.error?.code).toBe('file')
   })
 })
