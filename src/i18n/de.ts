@@ -213,7 +213,7 @@ const de = {
   tools_new_tab: 'öffnet in neuem Tab',
   tool_converter_title: 'Audio-Konverter',
   tool_converter_desc: 'Aufnahmen in andere Formate umwandeln, z. B. MP3, WAV, FLAC, AAC oder OGG.',
-  tool_cutter_title: 'Audio-Cutter',
+  tool_cutter_title: 'Audio-Schneider',
   tool_cutter_desc: 'Aufnahmen zuschneiden und nur den gewünschten Ausschnitt behalten.',
   tool_normalizer_title: 'Audio-Normalisierer',
   tool_normalizer_desc: 'Lautstärke von Aufnahmen auf ein einheitliches Niveau bringen.',
