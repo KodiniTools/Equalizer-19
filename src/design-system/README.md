@@ -21,6 +21,17 @@ Tokens mit `var()`-Verweis (`--eq-boost`, `--eq-cut`) im Light-Theme automatisch
 Der Block `[data-theme='light'] .global-nav` in `style.css` stellt die Light-Palette des externen
 Nav-Partials nach; seine Variablen stehen in `tokens.json` unter `color.nav-light`.
 
+## Konsolen-Look
+
+Seit 2026-12-03 tragen Equalizer-Konsole, Pegelanzeige und Player-Leiste den Konsolen-Look des
+Interaktiven Audioequalizers (`KodiniTools/Interaktiver-Audioequalizer`, `kodini-console-stage5.css`).
+Die Tokengruppen `--console-*` (Anthrazit-Fläche, Tasten), `--screen-*` (Spektrum-Display),
+`--knob-*` (goldene Reglerköpfe), `--rail-*` (dunkle Schienen, blaue Füllung) und `--plate-*`
+(gebürstete Metallplatte, dB-Täfelchen, Frequenzleiste) stehen in beiden Themes mit denselben
+Werten, nur `--console-shadow` ist im Light-Theme wärmer und schwächer. Die Seitenpaneele
+(`UiPanel`) bleiben in den Theme-Farben. `--font-mono` zeigt auf `--font-sans`: Zahlen laufen
+ebenfalls in Supreme Regular, die Aufrufer behalten den Namen.
+
 ## Verwenden
 
 ```css

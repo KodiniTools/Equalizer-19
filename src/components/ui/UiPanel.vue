@@ -39,9 +39,9 @@
 
 <style scoped>
   .ui-panel {
-    background: var(--card-bg);
+    background: linear-gradient(150deg, var(--secondary-bg), var(--card-bg));
     border: 1px solid var(--border-color);
-    border-radius: 12px;
+    border-radius: 18px;
     padding: 12px;
     display: flex;
     flex-direction: column;

@@ -54,6 +54,22 @@
     gap: 6px;
     flex-shrink: 0;
   }
+  /* Stummschalten: Konsolentaste */
+  .volume .ui-button {
+    border: 1px solid var(--console-btn-border);
+    border-radius: 12px;
+    background: var(--console-btn);
+    color: var(--console-text);
+    box-shadow: inset 0 1px 0 var(--console-highlight);
+  }
+  .volume .ui-button:hover:not(:disabled) {
+    border-color: var(--console-btn-border-hover);
+    background: var(--console-btn-hover);
+    color: var(--console-text);
+  }
+  .volume .ui-button:focus-visible {
+    outline-color: var(--console-gold);
+  }
 
   .vol-slider {
     width: 80px;
@@ -65,14 +81,13 @@
       width: 60px;
     }
 
-    /* Bleibt in der Sticky-Leiste auch auf Smartphones bei 12 px */
+    /* Bleibt in der Sticky-Leiste auch auf Smartphones schmal */
     .vol-slider::-webkit-slider-thumb {
-      width: 12px;
+      width: 18px;
       height: 12px;
     }
-
     .vol-slider::-moz-range-thumb {
-      width: 12px;
+      width: 18px;
       height: 12px;
     }
   }

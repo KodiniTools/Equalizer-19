@@ -65,10 +65,57 @@
      Traffic-light colours stay reserved for meters and status. */
   --eq-boost: var(--accent-primary);
   --eq-cut: var(--accent-secondary);
-  /* Type: numbers (dB, Hz, time) use the mono stack with tabular figures */
+  /* Konsolen-Look (uebernommen aus KodiniTools/Interaktiver-Audioequalizer,
+     kodini-console-stage5.css): Konsole, Bildschirm, Metallplatte, Reglerkoepfe
+     und Schienen bleiben in beiden Themes dunkel. */
+  --console-bg: linear-gradient(180deg, #23262d, #16181d);
+  --console-border: #3b4658;
+  --console-text: #eef1f5;
+  --console-muted: #9aa3b0;
+  --console-gold: #e9c27c;
+  --console-cut: #4fb6ff;
+  --console-btn: linear-gradient(180deg, #3c3f46, #2a2c31);
+  --console-btn-hover: linear-gradient(180deg, #474b53, #33363c);
+  --console-btn-border: #5a5f69;
+  --console-btn-border-hover: #8c6a33;
+  --console-highlight: rgba(255, 255, 255, 0.08);
+  --console-shadow: rgba(0, 0, 0, 0.6);
+  --knob-gold: linear-gradient(180deg, #f7dca0 0%, #d9a856 38%, #b07a2c 62%, #e2b56a 100%);
+  --knob-fill: linear-gradient(180deg, #f7dca0, #d9a856 40%, #b07a2c);
+  --knob-fill-hover: linear-gradient(180deg, #fbe5b4, #e2b465 40%, #b5803a);
+  --knob-border: #7a5218;
+  --knob-solid: #d9a856;
+  --knob-light: #f7dca0;
+  --on-knob: #2a1a04;
+  --rail-dark: #101318;
+  --rail-shadow: rgba(0, 0, 0, 0.8);
+  --rail-blue: linear-gradient(90deg, #1f6fd1, #4fb6ff);
+  --rail-blue-solid: #2f8ae8;
+  --rail-glow: rgba(79, 182, 255, 0.6);
+  --screen-bg: #151a22;
+  --screen-border: #0c0f14;
+  --screen-bezel: #30333a;
+  --screen-bezel-edge: #4a4d55;
+  --screen-grid: rgba(255, 255, 255, 0.07);
+  --screen-zero: rgba(233, 194, 124, 0.45);
+  /* prettier-ignore */
+  --metal-plate: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0 1px, rgba(0, 0, 0, 0.035) 1px 2px, transparent 2px 4px), linear-gradient(90deg, #8a8f97 0%, #c9ccd1 18%, #e9eaec 32%, #b9bcc2 50%, #dcdde0 66%, #a6aab1 84%, #8d9198 100%);
+  --plate-border: #5d6168;
+  --plate-highlight: rgba(255, 255, 255, 0.7);
+  --plate-hover: rgba(255, 255, 255, 0.16);
+  --plate-strip: #1b1d22;
+  --plate-strip-edge: #000000;
+  --plate-label: #d8dde5;
+  --plate-chip-bg: rgba(255, 255, 255, 0.55);
+  --plate-chip-border: rgba(0, 0, 0, 0.12);
+  --plate-chip-text: #1b2230;
+  --plate-chip-boost: #6b4a12;
+  --plate-chip-cut: #0d4f8a;
+  /* Type: Konsolen-Look: ausschliesslich Supreme Regular, auch fuer Zahlen (dB, Hz, Zeit);
+     --font-mono bleibt als Name fuer die Aufrufer und zeigt auf --font-sans */
   --font-sans:
     'Supreme', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-  --font-mono: 'SF Mono', Menlo, Monaco, Consolas, 'Courier New', monospace;
+  --font-mono: var(--font-sans);
 }
 
 /* Light Theme - warme helle Flächen, dunkelblauer Text, goldene Akzente */
@@ -117,6 +164,52 @@
   /* EQ band colours follow the accents (explicit per theme, like tokens.json) */
   --eq-boost: var(--accent-primary);
   --eq-cut: var(--accent-secondary);
+  /* Konsolen-Look (uebernommen aus KodiniTools/Interaktiver-Audioequalizer,
+     kodini-console-stage5.css): Konsole, Bildschirm, Metallplatte, Reglerkoepfe
+     und Schienen bleiben in beiden Themes dunkel. */
+  --console-bg: linear-gradient(180deg, #23262d, #16181d);
+  --console-border: #3b4658;
+  --console-text: #eef1f5;
+  --console-muted: #9aa3b0;
+  --console-gold: #e9c27c;
+  --console-cut: #4fb6ff;
+  --console-btn: linear-gradient(180deg, #3c3f46, #2a2c31);
+  --console-btn-hover: linear-gradient(180deg, #474b53, #33363c);
+  --console-btn-border: #5a5f69;
+  --console-btn-border-hover: #8c6a33;
+  --console-highlight: rgba(255, 255, 255, 0.08);
+  --console-shadow: rgba(40, 30, 10, 0.35);
+  --knob-gold: linear-gradient(180deg, #f7dca0 0%, #d9a856 38%, #b07a2c 62%, #e2b56a 100%);
+  --knob-fill: linear-gradient(180deg, #f7dca0, #d9a856 40%, #b07a2c);
+  --knob-fill-hover: linear-gradient(180deg, #fbe5b4, #e2b465 40%, #b5803a);
+  --knob-border: #7a5218;
+  --knob-solid: #d9a856;
+  --knob-light: #f7dca0;
+  --on-knob: #2a1a04;
+  --rail-dark: #101318;
+  --rail-shadow: rgba(0, 0, 0, 0.8);
+  --rail-blue: linear-gradient(90deg, #1f6fd1, #4fb6ff);
+  --rail-blue-solid: #2f8ae8;
+  --rail-glow: rgba(79, 182, 255, 0.6);
+  --screen-bg: #151a22;
+  --screen-border: #0c0f14;
+  --screen-bezel: #30333a;
+  --screen-bezel-edge: #4a4d55;
+  --screen-grid: rgba(255, 255, 255, 0.07);
+  --screen-zero: rgba(233, 194, 124, 0.45);
+  /* prettier-ignore */
+  --metal-plate: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0 1px, rgba(0, 0, 0, 0.035) 1px 2px, transparent 2px 4px), linear-gradient(90deg, #8a8f97 0%, #c9ccd1 18%, #e9eaec 32%, #b9bcc2 50%, #dcdde0 66%, #a6aab1 84%, #8d9198 100%);
+  --plate-border: #5d6168;
+  --plate-highlight: rgba(255, 255, 255, 0.7);
+  --plate-hover: rgba(255, 255, 255, 0.16);
+  --plate-strip: #1b1d22;
+  --plate-strip-edge: #000000;
+  --plate-label: #d8dde5;
+  --plate-chip-bg: rgba(255, 255, 255, 0.55);
+  --plate-chip-border: rgba(0, 0, 0, 0.12);
+  --plate-chip-text: #1b2230;
+  --plate-chip-boost: #6b4a12;
+  --plate-chip-cut: #0d4f8a;
 }
 
 /* Kontrastmodus (prefers-contrast: high): kräftigere Rahmen und Sekundärtext */

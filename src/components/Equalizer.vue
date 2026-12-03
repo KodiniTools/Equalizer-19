@@ -171,17 +171,23 @@
 </script>
 
 <style scoped>
+  /* Konsole (Konsolen-Look aus dem Interaktiven Audioequalizer): Anthrazit mit
+     Lichtkante und Tiefenschatten, in beiden Themes dunkel */
   .equalizer {
     container-type: inline-size; /* Container-Queries des EqCurveEditor (Bandzeilen, Bühnenhöhe) */
-    background: linear-gradient(155deg, var(--card-bg), var(--secondary-bg));
-    border: 1px solid var(--border-color);
-    border-radius: 16px;
-    padding: 12px;
+    background: var(--console-bg);
+    border: 1px solid var(--console-border);
+    border-radius: 26px;
+    padding: 14px;
+    color: var(--console-text);
+    box-shadow:
+      0 30px 60px -20px var(--console-shadow),
+      inset 0 1px 0 var(--console-highlight);
   }
-
   @media (max-width: 600px) {
     .equalizer {
       padding: 10px;
+      border-radius: 18px;
     }
   }
 

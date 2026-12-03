@@ -110,17 +110,32 @@
     gap: 5px;
     min-height: 28px;
     padding: 0 4px 0 8px;
-    border: 1px solid var(--border-strong);
+    border: 1px solid var(--console-btn-border);
     border-radius: 8px;
-    background: var(--secondary-bg);
-    color: var(--text-muted);
+    background: var(--console-btn);
+    color: var(--console-muted);
     font-size: 11px;
+    box-shadow: inset 0 1px 0 var(--console-highlight);
   }
-
+  /* Format-/Bittiefen-Schalter auf der Konsole */
+  .rec-settings .ui-segmented {
+    border-color: var(--console-btn-border);
+    background: var(--plate-strip);
+  }
+  .rec-settings .ui-segmented :deep(.ui-segmented__option) {
+    color: var(--console-muted);
+  }
+  .rec-settings .ui-segmented :deep(.ui-segmented__option:hover:not(:disabled)) {
+    color: var(--console-text);
+  }
+  .rec-settings .ui-segmented :deep(.ui-segmented__option.is-active) {
+    background: var(--button-grad);
+    color: var(--on-button);
+  }
   .delay-select {
     border: none;
     background: transparent;
-    color: var(--text-primary);
+    color: var(--console-text);
     font-size: 1em;
     font-weight: 400;
     cursor: pointer;
@@ -134,7 +149,7 @@
   }
 
   .delay-select option {
-    background: var(--card-bg);
-    color: var(--text-primary);
+    background: var(--plate-strip);
+    color: var(--console-text);
   }
 </style>

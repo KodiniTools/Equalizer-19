@@ -131,10 +131,15 @@
 </script>
 
 <style scoped>
+  /* Pegelanzeige im Konsolen-Look */
   .audio-meter-wrap {
-    background: linear-gradient(155deg, var(--card-bg), var(--secondary-bg));
-    border: 1px solid var(--border-color);
-    border-radius: 16px;
+    background: var(--console-bg);
+    border: 1px solid var(--console-border);
+    border-radius: 18px;
+    color: var(--console-text);
+    box-shadow:
+      0 20px 40px -10px var(--console-shadow),
+      inset 0 1px 0 var(--console-highlight);
     padding: 10px 12px 8px;
     display: flex;
     flex-direction: column;
@@ -158,7 +163,7 @@
   .meter-label {
     font-size: 10.5px;
     font-weight: 400;
-    color: var(--text-secondary);
+    color: var(--console-muted);
     letter-spacing: 0.05em;
   }
 
@@ -167,7 +172,8 @@
     height: 12px;
     border-radius: 999px;
     overflow: hidden;
-    border: 1px solid var(--border-strong);
+    border: 1px solid var(--screen-border);
+    box-shadow: inset 0 1px 2px var(--rail-shadow);
     /* gradient: green left → yellow → red right */
     background: linear-gradient(
       to right,
@@ -186,7 +192,7 @@
     top: 0;
     right: 0;
     bottom: 0;
-    background: var(--secondary-bg);
+    background: var(--rail-dark);
     transition: width 40ms linear;
   }
 
@@ -206,7 +212,7 @@
     font-size: 10.5px;
     font-family: var(--font-mono);
     font-variant-numeric: tabular-nums;
-    color: var(--text-muted);
+    color: var(--console-muted);
     text-align: right;
   }
 
