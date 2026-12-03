@@ -474,15 +474,17 @@
        sich auf .equalizer (container-type: inline-size) */
     height: 240px;
     height: clamp(190px, 42cqw, 340px);
-    background:
-      radial-gradient(
-        ellipse at 75% 0%,
-        color-mix(in srgb, var(--accent-secondary) 12%, transparent),
-        transparent 72%
-      ),
-      var(--primary-bg);
-    border: 1px solid var(--border-strong);
-    border-radius: 12px;
+    /* Spektrum-Display: dunkler Bildschirm in einer Blende. Die Blende liegt als
+       outline + Schatten außerhalb der Box, der Rand hält den Abstand dafür frei;
+       Breite und Höhe der Bühne (ResizeObserver) bleiben davon unberührt. */
+    margin: 8px 8px 10px;
+    background: var(--screen-bg);
+    border: 1px solid var(--screen-border);
+    border-radius: 6px;
+    outline: 8px solid var(--screen-bezel);
+    box-shadow:
+      0 0 0 9px var(--screen-bezel-edge),
+      0 2px 8px 9px var(--shadow-overlay);
     overflow: hidden;
   }
 
@@ -502,17 +504,15 @@
 
   /* ---- Grid ---- */
   .eq-grid line {
-    stroke: var(--border-color);
+    stroke: var(--screen-grid);
     stroke-width: 1;
   }
-
   .eq-grid line.zero {
-    stroke: var(--border-strong);
+    stroke: var(--screen-zero);
     stroke-dasharray: 3 4;
   }
-
   .eq-grid text {
-    fill: var(--text-muted);
+    fill: var(--console-muted);
     font-family: var(--font-mono);
     font-size: 10px;
     font-variant-numeric: tabular-nums;
@@ -520,8 +520,8 @@
 
   /* ---- Spectrum ---- */
   .eq-spectrum {
-    fill: var(--accent-secondary);
-    opacity: 0.25;
+    fill: var(--rail-blue-solid);
+    opacity: 0.35;
     pointer-events: none;
   }
 
@@ -531,12 +531,12 @@
     pointer-events: none;
   }
 
+  /* Anhebung gold, Absenkung blau (wie auf der Konsole des Interaktiven Audioequalizers) */
   .eq-fill.boost {
-    fill: var(--eq-boost);
+    fill: var(--console-gold);
   }
-
   .eq-fill.cut {
-    fill: var(--eq-cut);
+    fill: var(--console-cut);
   }
 
   .eq-line {
@@ -548,11 +548,10 @@
   }
 
   .eq-line.boost {
-    stroke: var(--eq-boost);
+    stroke: var(--console-gold);
   }
-
   .eq-line.cut {
-    stroke: var(--eq-cut);
+    stroke: var(--console-cut);
   }
 
   /* ---- Nodes ---- */
@@ -565,23 +564,22 @@
     fill: transparent;
   }
 
+  /* Knoten als goldene Reglerköpfe, abgesenkt blau */
   .eq-node-dot {
-    fill: var(--card-bg);
-    stroke: var(--text-muted);
-    stroke-width: 2;
+    fill: var(--knob-solid);
+    stroke: var(--knob-border);
+    stroke-width: 1.5;
     transition:
       r 0.12s ease,
       stroke 0.2s ease;
   }
-
   .eq-node.boost .eq-node-dot {
-    fill: var(--eq-boost);
-    stroke: var(--secondary-bg);
+    fill: var(--knob-light);
+    stroke: var(--knob-border);
   }
-
   .eq-node.cut .eq-node-dot {
-    fill: var(--eq-cut);
-    stroke: var(--secondary-bg);
+    fill: var(--console-cut);
+    stroke: var(--plate-chip-cut);
   }
 
   .eq-node:hover .eq-node-dot,
@@ -594,96 +592,115 @@
   }
 
   .eq-node:focus-visible .eq-node-dot {
-    stroke: var(--accent-primary);
+    stroke: var(--console-text);
     stroke-width: 3;
     r: 7;
   }
 
   /* ---- Value bubble ---- */
   .eq-bubble rect {
-    fill: var(--card-bg);
-    stroke: var(--border-strong);
+    fill: var(--plate-strip);
+    stroke: var(--console-btn-border);
     stroke-width: 1;
   }
-
   .eq-bubble text {
-    fill: var(--text-primary);
+    fill: var(--console-text);
     font-family: var(--font-mono);
     font-size: 11px;
     font-variant-numeric: tabular-nums;
   }
 
   /* ---- Band row ---- */
+  /* Bandzeile auf der gebürsteten Metallplatte: dB-Täfelchen oben, blaue Schiene,
+     Frequenz in der dunklen Leiste (je Spalte, damit auch mehrzeilige Zeilen lesbar sind) */
   .eq-band-row {
     display: grid;
     grid-template-columns: repeat(19, minmax(0, 1fr));
     gap: 4px;
+    padding: 10px 6px 0;
+    border: 1px solid var(--plate-border);
+    border-radius: 12px;
+    background:
+      linear-gradient(
+        to top,
+        var(--plate-strip) 0 26px,
+        var(--plate-strip-edge) 26px 27px,
+        transparent 27px
+      ),
+      var(--metal-plate);
+    box-shadow:
+      inset 0 1px 0 var(--plate-highlight),
+      0 4px 14px var(--shadow-overlay);
+    overflow: hidden;
   }
-
   .eq-band {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 4px;
+    gap: 6px;
     min-width: 0;
-    padding: 6px 2px 5px;
-    border: 1px solid var(--border-color);
-    border-radius: 8px;
-    background: var(--secondary-bg);
+    padding: 0 2px 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
     color: inherit;
     font: inherit;
     cursor: pointer;
   }
-
   .eq-band:hover:not(:disabled) {
-    background: var(--hover-bg);
+    background: var(--plate-hover);
   }
-
   .eq-band:disabled {
     cursor: default;
   }
-
   .eq-band .val {
+    width: min(48px, calc(100% - 4px));
+    padding: 1px 0;
+    border: 1px solid var(--plate-chip-border);
+    border-radius: 5px;
+    background: var(--plate-chip-bg);
     font-family: var(--font-mono);
-    font-size: 10.5px;
+    font-size: 11px;
     font-variant-numeric: tabular-nums;
-    color: var(--text-secondary);
+    color: var(--plate-chip-text);
+    text-align: center;
     white-space: nowrap;
   }
-
   .eq-band.boost .val {
-    color: var(--eq-boost);
+    color: var(--plate-chip-boost);
   }
-
   .eq-band.cut .val {
-    color: var(--eq-cut);
+    color: var(--plate-chip-cut);
   }
-
   .eq-band .bar {
     position: relative;
     display: block;
     width: 100%;
-    height: 4px;
-    border-radius: 2px;
-    background: var(--secondary-bg);
+    height: 6px;
+    border-radius: 3px;
+    background: var(--rail-dark);
+    box-shadow:
+      inset 0 1px 3px var(--rail-shadow),
+      0 1px 0 var(--plate-highlight);
     overflow: hidden;
   }
-
   .eq-band .bar i {
     position: absolute;
     top: 0;
     bottom: 0;
     border-radius: 2px;
-    background: var(--eq-boost);
+    background: var(--rail-blue-solid);
   }
-
-  .eq-band.cut .bar i {
-    background: var(--eq-cut);
-  }
-
   .eq-band .freq {
-    font-size: 10px;
-    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: calc(100% + 4px);
+    height: 26px;
+    margin-top: 2px;
+    background: var(--plate-strip);
+    font-size: 11px;
+    color: var(--plate-label);
     white-space: nowrap;
   }
 
@@ -701,9 +718,25 @@
     .eq-node-dot {
       r: 4;
     }
-
     .eq-band-row {
       grid-template-columns: repeat(7, minmax(0, 1fr));
+      padding: 8px 4px 0;
+    }
+    .eq-band .val {
+      font-size: 10px;
+    }
+    .eq-band .freq {
+      height: 24px;
+      font-size: 10px;
+    }
+  }
+  @media (max-width: 768px) {
+    .eq-stage {
+      margin: 6px 6px 8px;
+      outline-width: 6px;
+      box-shadow:
+        0 0 0 7px var(--screen-bezel-edge),
+        0 2px 8px 7px var(--shadow-overlay);
     }
   }
 

@@ -207,19 +207,20 @@
     z-index: 1000;
     max-width: 1600px;
     margin: 0 auto;
-    border-radius: 16px;
-    background: color-mix(in srgb, var(--card-bg) 88%, transparent);
-    border: 1px solid var(--border-strong);
-    box-shadow: 0 12px 32px var(--shadow-raised);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
+    /* Player-Leiste im Konsolen-Look: Anthrazit, Lichtkante, Tiefenschatten */
+    border-radius: 18px;
+    background: var(--console-bg);
+    border: 1px solid var(--console-border);
+    color: var(--console-text);
+    box-shadow:
+      0 20px 40px -10px var(--console-shadow),
+      inset 0 1px 0 var(--console-highlight);
     overflow: hidden;
     transition: border-color 0.2s;
   }
-
   .sticky-player.drop-active {
-    border-color: var(--accent-primary);
-    background: color-mix(in srgb, var(--card-bg) 85%, var(--accent-primary));
+    border-color: var(--console-gold);
+    background: color-mix(in srgb, var(--plate-strip) 85%, var(--console-gold));
   }
 
   /* Progress bar spans the full width along the top edge */
@@ -234,14 +235,14 @@
   }
 
   .sp-progress-bar {
-    height: 4px;
-    background: var(--secondary-bg);
+    height: 5px;
+    background: var(--rail-dark);
     overflow: hidden;
   }
-
   .sp-progress-fill {
     height: 100%;
-    background: var(--accent-primary);
+    background: var(--rail-blue);
+    box-shadow: 0 0 8px var(--rail-glow);
     border-radius: 0 2px 2px 0;
     transition: width 0.1s;
   }
@@ -279,12 +280,20 @@
   /* ---- Upload buttons (UiIconButton) ---- */
   .upload-group {
     display: flex;
-    gap: 4px;
-    padding: 3px;
-    border: 1px solid var(--border-color);
-    border-radius: 12px;
-    background: var(--secondary-bg);
+    gap: 6px;
     flex-shrink: 0;
+  }
+  /* Dateiauswahl: dunkelgoldene Tasten wie im Interaktiven Audioequalizer */
+  .upload-group .ui-button {
+    border-color: var(--button-bg);
+    border-radius: 12px;
+    background: var(--button-grad);
+    color: var(--on-button);
+  }
+  .upload-group .ui-button:hover:not(:disabled) {
+    border-color: var(--button-bg-hover);
+    background: var(--button-grad-hover);
+    color: var(--on-button);
   }
 
   /* ---- Track info ---- */
@@ -299,7 +308,7 @@
   .track-name {
     font-size: 13px;
     font-weight: 400;
-    color: var(--text-primary);
+    color: var(--console-text);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -307,7 +316,7 @@
 
   .track-time {
     font-size: 11px;
-    color: var(--text-muted);
+    color: var(--console-muted);
     font-family: var(--font-mono);
     font-variant-numeric: tabular-nums;
   }
@@ -323,14 +332,14 @@
   }
 
   .track-info.empty .track-name {
-    color: var(--text-muted);
+    color: var(--console-muted);
   }
 
   /* ---- Divider ---- */
   .sp-divider {
     width: 1px;
     height: 26px;
-    background: var(--border-color);
+    background: var(--console-btn-border);
     flex-shrink: 0;
   }
 

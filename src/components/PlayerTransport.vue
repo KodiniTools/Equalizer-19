@@ -79,16 +79,42 @@
 </script>
 
 <style scoped>
-  /* ---- Transport controls (UiIconButton) ---- */
-  .ui-button.play {
+  /* ---- Transport controls (UiIconButton): Konsolentasten, Play als goldener Knopf ---- */
+  .sp-center .ui-button {
+    border: 1px solid var(--console-btn-border);
+    border-radius: 12px;
+    background: var(--console-btn);
+    color: var(--console-text);
+    box-shadow: inset 0 1px 0 var(--console-highlight);
+  }
+  .sp-center .ui-button:hover:not(:disabled) {
+    border-color: var(--console-btn-border-hover);
+    background: var(--console-btn-hover);
+    color: var(--console-text);
+  }
+  .sp-center .ui-button:focus-visible {
+    outline-color: var(--console-gold);
+  }
+  /* Shuffle / Repeat „an“: goldene Schrift auf der Konsolentaste */
+  .sp-center .ui-button.is-on {
+    border-color: var(--console-btn-border-hover);
+    background: var(--console-btn);
+    color: var(--console-gold);
+  }
+  .sp-center .ui-button.play {
     width: 46px;
     height: 46px;
     margin: 0 4px;
-    box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent-primary) 18%, transparent);
+    border-color: var(--knob-border);
+    background: var(--knob-fill);
+    color: var(--on-knob);
+    box-shadow: 0 3px 6px var(--shadow-overlay);
   }
-
-  .ui-button.play:hover:not(:disabled) {
-    box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent-primary) 26%, transparent);
+  .sp-center .ui-button.play:hover:not(:disabled) {
+    border-color: var(--knob-border);
+    background: var(--knob-fill-hover);
+    color: var(--on-knob);
+    box-shadow: 0 3px 6px var(--shadow-overlay);
   }
 
   .play .icon {
@@ -108,8 +134,8 @@
     font-size: 11px;
     font-weight: 400;
     line-height: 1;
-    color: var(--accent-primary);
-    background: var(--card-bg);
+    color: var(--console-gold);
+    background: var(--plate-strip);
     border-radius: 50%;
     width: 11px;
     height: 11px;
@@ -119,7 +145,7 @@
   }
 
   @media (max-width: 600px) {
-    .ui-button.play {
+    .sp-center .ui-button.play {
       width: 44px;
       height: 44px;
     }

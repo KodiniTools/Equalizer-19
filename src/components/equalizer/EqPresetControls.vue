@@ -98,34 +98,59 @@
     margin-bottom: 8px;
   }
 
+  /* Preset-Auswahl und Tasten im Konsolen-Look (Anthrazit mit Lichtkante) */
   .preset-select {
     flex: 1;
-    padding: 5px 8px;
-    border: 1px solid var(--border-color);
-    border-radius: 6px;
-    font-size: 11px;
+    min-height: 36px;
+    padding: 5px 12px;
+    border: 1px solid var(--console-btn-border);
+    border-radius: 10px;
+    font-size: 13px;
     cursor: pointer;
-    background: var(--secondary-bg);
-    color: var(--text-secondary);
+    background: var(--console-btn);
+    color: var(--console-text);
+    box-shadow: inset 0 1px 0 var(--console-highlight);
     transition: all 0.2s ease;
     min-width: 0;
   }
-
+  .preset-select option,
+  .preset-select optgroup {
+    background: var(--plate-strip);
+    color: var(--console-text);
+  }
   .preset-select:hover,
   .preset-select:focus {
-    border-color: var(--accent-primary);
+    border-color: var(--console-btn-border-hover);
+    background: var(--console-btn-hover);
     outline: none;
   }
-
-  /* Header buttons are UiIconButton; hover colours hint at the action */
-  .ui-button.save-btn:hover:not(:disabled),
-  .ui-button.reset-btn:hover:not(:disabled) {
-    background: var(--accent-primary);
-    border-color: var(--accent-primary);
-    color: var(--on-accent);
+  .eq-header .ui-button {
+    border-color: var(--console-btn-border);
+    background: var(--console-btn);
+    color: var(--console-text);
+    box-shadow: inset 0 1px 0 var(--console-highlight);
+  }
+  .eq-header .ui-button:hover:not(:disabled) {
+    border-color: var(--console-btn-border-hover);
+    background: var(--console-btn-hover);
+    color: var(--console-text);
+  }
+  .eq-header .ui-button:focus-visible {
+    outline-color: var(--console-gold);
+  }
+  /* Ein/Aus: goldener Knopf wie die Play-Taste */
+  .eq-header .ui-button.is-on {
+    border-color: var(--knob-border);
+    background: var(--knob-fill);
+    color: var(--on-knob);
+  }
+  .eq-header .ui-button.is-on:hover:not(:disabled) {
+    border-color: var(--knob-border);
+    background: var(--knob-fill-hover);
+    color: var(--on-knob);
   }
 
-  .ui-button.delete-btn:hover:not(:disabled) {
+  .eq-header .ui-button.delete-btn:hover:not(:disabled) {
     background: var(--error);
     border-color: var(--error);
     color: #ffffff;

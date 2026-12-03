@@ -236,14 +236,13 @@
 
   .ui-knob__track {
     fill: none;
-    stroke: var(--secondary-bg);
+    stroke: var(--rail-dark);
     stroke-width: 5;
     stroke-linecap: round;
   }
-
   .ui-knob__value {
     fill: none;
-    stroke: var(--accent-primary);
+    stroke: var(--knob-solid);
     stroke-width: 5;
     stroke-linecap: round;
     transition: stroke-dashoffset 0.08s linear;

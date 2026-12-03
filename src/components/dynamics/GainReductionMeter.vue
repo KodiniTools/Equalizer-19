@@ -98,18 +98,18 @@
     position: relative;
     height: 10px;
     border-radius: 999px;
-    background: var(--primary-bg);
-    border: 1px solid var(--border-strong);
+    background: var(--rail-dark);
+    border: 1px solid var(--screen-border);
+    box-shadow: inset 0 1px 2px var(--rail-shadow);
     overflow: hidden;
   }
-
   .gr-fill {
     position: absolute;
     top: 0;
     right: 0;
     bottom: 0;
     border-radius: 999px;
-    background: var(--eq-cut);
+    background: var(--rail-blue);
     transition: width 60ms linear;
   }
 

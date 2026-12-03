@@ -236,6 +236,8 @@
     min-height: 100vh;
     display: flex;
     flex-direction: column;
+    /* Werkzeugseite flach wie im Interaktiven Audioequalizer (Lichtverläufe nur auf der Startseite) */
+    background: var(--primary-bg);
   }
 
   /* Main Content */
@@ -245,20 +247,16 @@
     /* Space below the fixed player bar is reserved on <body> (has-sticky-player) */
   }
 
-  /* Console frame around header and the three columns */
+  /* Frame around header and the three columns: no surface of its own since the
+     Konsolen-Look, the equalizer console carries the depth */
   .app-frame {
-    background: var(--secondary-bg);
-    border: 1px solid var(--border-color);
-    border-radius: 20px;
     padding: 14px;
   }
 
-  /* Top bar: tool name + back link / undo-redo / help */
+  /* Top bar: tool name + back link / undo-redo / help, without a surface like the
+     workspace title of the Interaktiver Audioequalizer */
   .app-topbar {
-    padding: 10px 12px;
-    border: 1px solid var(--border-color);
-    border-radius: 12px;
-    background: var(--header-bg);
+    padding: 10px 4px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -281,8 +279,8 @@
     width: 28px;
     height: 28px;
     border-radius: 8px;
-    background: var(--accent-primary);
-    color: var(--on-accent);
+    background: var(--hero-title-blue);
+    color: var(--on-button);
     font-size: 12px;
     font-weight: 400;
     letter-spacing: -0.02em;
@@ -291,9 +289,10 @@
 
   .app-brand-title {
     margin: 0;
-    font-size: 15px;
+    font-size: clamp(1.4rem, 2.4vw, 1.9rem);
     font-weight: 400;
-    color: var(--text-primary);
+    letter-spacing: -0.02em;
+    color: var(--hero-title-accent);
     white-space: nowrap;
   }
 
