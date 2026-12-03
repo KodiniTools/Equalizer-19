@@ -58,7 +58,6 @@ const FROZEN_LITERALS: Readonly<Record<string, number>> = {
   'components/RecorderControls.vue: rgba(239, 68, 68, 0.2)': 1,
   'components/equalizer/EqPresetControls.vue: #ffffff': 1,
   'components/equalizer/EqPresetForm.vue: #ffffff': 2,
-  'components/landing/HeroEqualizer.vue: rgba(0, 0, 0, 0.3)': 2,
   'components/recorder/CountdownOverlay.vue: rgba(0, 0, 0, 0.35)': 1,
   'components/recorder/RecorderButtons.vue: #000': 6,
   'components/recorder/RecorderButtons.vue: #ffffff': 3,
