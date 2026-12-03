@@ -123,15 +123,21 @@
 </script>
 
 <style scoped>
+  /* Konsolen-Look wie die Werkzeugseite (Equalizer.vue, EqCurveEditor.vue):
+     Anthrazit-Konsole in beiden Themes, Spektrum-Display mit Blende,
+     goldene Reglerköpfe, Anhebung gold, Absenkung blau. */
   .heq {
     display: grid;
     gap: 12px;
     min-width: 0;
     padding: 16px;
-    background: var(--card-bg);
-    border: 1px solid var(--border-color);
-    border-radius: 16px;
-    box-shadow: 0 24px 60px var(--shadow-light);
+    background: var(--console-bg);
+    border: 1px solid var(--console-border);
+    border-radius: 22px;
+    color: var(--console-text);
+    box-shadow:
+      0 30px 60px -20px var(--console-shadow),
+      inset 0 1px 0 var(--console-highlight);
   }
 
   .mono {
@@ -144,16 +150,17 @@
     justify-content: space-between;
     gap: 10px;
     font-size: 13px;
-    color: var(--text-muted);
+    color: var(--console-muted);
   }
 
   .heq-head b {
     font-weight: 400;
-    color: var(--text-primary);
+    color: var(--console-text);
   }
 
   .heq-name {
     font-size: 12px;
+    color: var(--console-gold);
   }
 
   .heq-presets {
@@ -162,15 +169,52 @@
     gap: 6px;
   }
 
+  /* Preset-Chips als Konsolentasten, die aktive als goldener Knopf */
   .heq-chip {
     height: 28px;
     padding: 0 10px;
     font-size: 12px;
+    border-color: var(--console-btn-border);
+    background: var(--console-btn);
+    color: var(--console-text);
+    box-shadow: inset 0 1px 0 var(--console-highlight);
   }
 
+  .heq-chip:hover:not(:disabled) {
+    border-color: var(--console-btn-border-hover);
+    background: var(--console-btn-hover);
+    color: var(--console-text);
+  }
+
+  .heq-chip:focus-visible {
+    outline-color: var(--console-gold);
+  }
+
+  .heq-chip.is-on {
+    border-color: var(--knob-border);
+    background: var(--knob-fill);
+    color: var(--on-knob);
+  }
+
+  .heq-chip.is-on:hover:not(:disabled) {
+    border-color: var(--knob-border);
+    background: var(--knob-fill-hover);
+    color: var(--on-knob);
+  }
+
+  /* Bildschirm in der Blende: outline + Schatten liegen außerhalb der Box,
+     der Rand hält den Platz dafür frei (wie .eq-stage der Werkzeugseite) */
   .heq-stage {
     position: relative;
     height: 150px;
+    margin: 8px 8px 10px;
+    background: var(--screen-bg);
+    border: 1px solid var(--screen-border);
+    border-radius: 6px;
+    outline: 8px solid var(--screen-bezel);
+    box-shadow:
+      0 0 0 9px var(--screen-bezel-edge),
+      0 2px 8px 9px var(--shadow-overlay);
   }
 
   .heq-curve {
@@ -183,13 +227,12 @@
   }
 
   .heq-grid {
-    stroke: var(--border-color);
+    stroke: var(--screen-grid);
     stroke-width: 1;
-    opacity: 0.6;
   }
 
   .heq-zero {
-    stroke: var(--text-muted);
+    stroke: var(--screen-zero);
     stroke-width: 1;
     stroke-dasharray: 3 4;
   }
@@ -199,11 +242,11 @@
   }
 
   .heq-fill.boost {
-    fill: var(--eq-boost);
+    fill: var(--console-gold);
   }
 
   .heq-fill.cut {
-    fill: var(--eq-cut);
+    fill: var(--console-cut);
   }
 
   .heq-line {
@@ -214,11 +257,11 @@
   }
 
   .heq-line.boost {
-    stroke: var(--eq-boost);
+    stroke: var(--console-gold);
   }
 
   .heq-line.cut {
-    stroke: var(--eq-cut);
+    stroke: var(--console-cut);
   }
 
   .heq-bands {
@@ -239,106 +282,114 @@
     margin: 0;
     padding: 0;
     background: transparent;
-    border: 1px solid var(--border-color);
+    border: 1px solid transparent;
     border-radius: 3px;
     cursor: pointer;
   }
 
   .heq-slider:hover {
-    border-color: var(--accent-primary);
+    border-color: var(--console-btn-border);
   }
 
   .heq-slider:focus-visible {
-    outline: 2px solid var(--accent-primary);
+    outline: 2px solid var(--console-gold);
     outline-offset: 2px;
     border-radius: 4px;
   }
 
+  /* Dunkle Schiene, goldener Reglerkopf quer zur Schiene */
   .heq-slider::-webkit-slider-runnable-track {
-    width: 3px;
+    width: 4px;
     border-radius: 2px;
-    background: var(--border-strong);
+    background: var(--rail-dark);
+    box-shadow: inset 0 1px 2px var(--rail-shadow);
   }
 
   .heq-slider::-moz-range-track {
-    width: 3px;
+    width: 4px;
     border-radius: 2px;
-    background: var(--border-strong);
+    background: var(--rail-dark);
+    box-shadow: inset 0 1px 2px var(--rail-shadow);
   }
 
   .heq-slider::-webkit-slider-thumb {
     -webkit-appearance: none;
     appearance: none;
-    width: 12px;
-    height: 12px;
-    margin-left: -4.5px;
-    border-radius: 50%;
-    background: var(--card-bg);
-    border: 2px solid var(--text-muted);
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+    width: 16px;
+    height: 9px;
+    margin-left: -6px;
+    border-radius: 2px;
+    background: var(--knob-fill);
+    border: 1px solid var(--knob-border);
+    box-shadow: 0 2px 4px var(--shadow-overlay);
     transition:
       transform 0.2s ease,
-      box-shadow 0.2s ease;
+      filter 0.2s ease;
   }
 
   .heq-slider:hover::-webkit-slider-thumb {
     transform: scale(1.15);
-    box-shadow: 0 3px 10px var(--shadow-medium);
+    filter: brightness(1.08);
   }
 
   .heq-slider::-moz-range-thumb {
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-    background: var(--card-bg);
-    border: 2px solid var(--text-muted);
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+    width: 16px;
+    height: 9px;
+    border-radius: 2px;
+    background: var(--knob-fill);
+    border: 1px solid var(--knob-border);
+    box-shadow: 0 2px 4px var(--shadow-overlay);
     transition:
       transform 0.2s ease,
-      box-shadow 0.2s ease;
+      filter 0.2s ease;
   }
 
   .heq-slider:hover::-moz-range-thumb {
     transform: scale(1.15);
-    box-shadow: 0 3px 10px var(--shadow-medium);
-  }
-
-  .heq-slider.boost::-webkit-slider-thumb {
-    border-color: var(--eq-boost);
-  }
-
-  .heq-slider.boost::-moz-range-thumb {
-    border-color: var(--eq-boost);
+    filter: brightness(1.08);
   }
 
   .heq-slider.cut::-webkit-slider-thumb {
-    border-color: var(--eq-cut);
+    background: var(--console-cut);
+    border-color: var(--plate-chip-cut);
   }
 
   .heq-slider.cut::-moz-range-thumb {
-    border-color: var(--eq-cut);
+    background: var(--console-cut);
+    border-color: var(--plate-chip-cut);
   }
 
   .heq-foot {
     display: flex;
     justify-content: space-between;
     font-size: 11px;
-    color: var(--text-muted);
+    color: var(--console-muted);
   }
 
   @media (max-width: 600px) {
     .heq {
       padding: 12px;
+      border-radius: 18px;
     }
 
     .heq-stage {
       height: 130px;
+      margin: 6px 6px 8px;
+      outline-width: 6px;
+      box-shadow:
+        0 0 0 7px var(--screen-bezel-edge),
+        0 2px 8px 7px var(--shadow-overlay);
     }
 
     .heq-slider::-webkit-slider-thumb {
-      width: 14px;
-      height: 14px;
-      margin-left: -5.5px;
+      width: 18px;
+      height: 10px;
+      margin-left: -7px;
+    }
+
+    .heq-slider::-moz-range-thumb {
+      width: 18px;
+      height: 10px;
     }
   }
 </style>
