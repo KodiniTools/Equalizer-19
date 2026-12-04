@@ -21,6 +21,10 @@ const unescape = (value: string) =>
     .replace(/&amp;/g, '&')
 const pick = (source: string, pattern: RegExp) => unescape(source.match(pattern)?.[1] ?? '')
 const headOf = (source: string) => source.slice(0, source.search(/<\/head>/i))
+/** Body ohne die statische H1 im App-Container (die ist je Sprache und Seite verschieden). */
+const bodyOf = (source: string) =>
+  source.slice(source.search(/<\/head>/i)).replace(/(<div id="app">)<h1>[^<]*<\/h1>/, '$1')
+const h1Of = (source: string) => pick(source, /<div id="app"><h1>([^<]*)<\/h1><\/div>/)
 const title = (source: string) => pick(headOf(source), /<title[^>]*>([\s\S]*?)<\/title>/i)
 const lang = (source: string) => pick(source, /<html\b[^>]*\slang="([^"]*)"/i)
 const meta = (source: string, name: string) =>
@@ -60,7 +64,7 @@ test('englische Fassung: Open Graph und Twitter folgen, soweit vorhanden', () =>
 test('hreflang, Body und SSI-Includes bleiben unverändert', () => {
   assert.equal(hreflangs(html).length, 3)
   assert.deepEqual(hreflangs(en), hreflangs(html))
-  assert.equal(en.slice(en.search(/<\/head>/i)), html.slice(html.search(/<\/head>/i)))
+  assert.equal(bodyOf(en), bodyOf(html))
   const includes = (source: string) => source.match(/<!--\s*#include [^>]*-->/g) ?? []
   assert.deepEqual(includes(en), includes(html))
 })
@@ -152,4 +156,32 @@ test('deutsche Unterseiten haben eigenen Titel und Canonical auf sich selbst', (
     assert.equal(canonical(out), `${SITE_BASE}${path}`, file)
     assert.equal(meta(out, 'og:url'), `${SITE_BASE}${path}`, file)
   }
+})
+
+test('H1 steht je Sprache und Seite schon im HTML, Vue ersetzt sie beim Start', () => {
+  assert.equal(h1Of(html), DE.h1)
+  assert.equal(h1Of(en), EN.h1)
+  for (const [files, language] of [
+    [EN_PAGES, 'en'],
+    [DE_PAGES, 'de'],
+  ] as const) {
+    for (const { file, path } of files) {
+      const meta = pageMeta(path, language)
+      const page = localizeHtml(html, { lang: language, ...meta })
+      assert.equal(h1Of(page), meta.h1, file)
+      assert.equal((page.match(/<h1/g) ?? []).length, 1, file)
+    }
+  }
+})
+
+test('Container mit fremdem Inhalt oder ohne #app bricht ab', () => {
+  const page = (body: string) =>
+    `<html lang="de"><head><title>T</title><meta name="description" content="D">` +
+    `<link rel="canonical" href="${DE_URL}"></head><body>${body}</body></html>`
+  const head = { lang: 'en', title: 'T', description: 'D', canonical: EN_URL, h1: 'H' }
+  assert.ok(
+    localizeHtml(page('<div id="app"></div>'), head).includes('<div id="app"><h1>H</h1></div>')
+  )
+  assert.throws(() => localizeHtml(page('<div id="app"><p>x</p></div>'), head), /id="app"/)
+  assert.throws(() => localizeHtml(page(''), head), /id="app"/)
 })
