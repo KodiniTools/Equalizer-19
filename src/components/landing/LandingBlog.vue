@@ -16,7 +16,7 @@
           rel="noopener noreferrer"
         >
           <div class="lp-blog-media">
-            <img :src="article.image" alt="" width="640" height="360" loading="lazy" />
+            <img :src="article.image" :alt="article.title" width="640" height="360" loading="lazy" />
           </div>
           <div class="lp-blog-body">
             <div class="lp-blog-head">
