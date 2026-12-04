@@ -1,6 +1,9 @@
 // Title, description, canonical and hreflang per route and language.
 // One shared index.html serves every route, so these tags are set at runtime.
 // Deutsch hat die URL ohne Parameter, Englisch dieselbe URL mit ?lang=en.
+import de from '../i18n/de'
+import en from '../i18n/en'
+
 export const SITE_BASE = 'https://kodinitools.com/equaliser19'
 const BASE_PATH = '/equaliser19'
 
@@ -10,7 +13,12 @@ type RouteKey = '/' | '/app' | '/faq'
 interface RouteMeta {
   title: string
   description: string
+  /** H1 der Seite; steht schon im HTML, bevor die App startet (siehe localizeHtml). */
+  h1: string
 }
+
+/** Marke über der App-Oberfläche (AppPage.vue), in beiden Sprachen gleich. */
+const APP_H1 = 'Equalizer 19'
 
 export interface PageMeta extends RouteMeta {
   canonical: string
@@ -25,16 +33,19 @@ const META: Record<MetaLanguage, Record<RouteKey, RouteMeta>> = {
   de: {
     '/': {
       title: 'Equalizer online – 19-Band-EQ mit Kompressor | KodiniTools',
+      h1: de.lp_title,
       description:
         'Kostenloser 19-Band-Equalizer im Browser: Frequenzen anpassen, Kompressor, Effekte und Aufnahme in Echtzeit. Ohne Installation und ohne Registrierung.',
     },
     '/app': {
       title: 'Equalizer 19 – Audio bearbeiten im Browser | KodiniTools',
+      h1: APP_H1,
       description:
         'Audio direkt im Browser bearbeiten: 19 Frequenzbänder, Kompressor, Effekte und Aufnahme in Echtzeit. Kostenlos, ohne Installation.',
     },
     '/faq': {
       title: 'Equalizer 19 – Häufige Fragen | KodiniTools',
+      h1: de.faq_title,
       description:
         'Antworten zum Equalizer 19: Bänder und Presets, Kompressor, Aufnahme, Browser-Unterstützung und Datenschutz.',
     },
@@ -42,16 +53,19 @@ const META: Record<MetaLanguage, Record<RouteKey, RouteMeta>> = {
   en: {
     '/': {
       title: 'Online Equalizer – 19-Band EQ with Compressor | KodiniTools',
+      h1: en.lp_title,
       description:
         'Free 19-band equalizer in your browser: shape frequencies, add compression and effects, and record in real time. No installation, no sign-up.',
     },
     '/app': {
       title: 'Equalizer 19 – Edit Audio in Your Browser | KodiniTools',
+      h1: APP_H1,
       description:
         'Edit audio right in your browser: 19 frequency bands, compressor, effects and real-time recording. Free, no installation.',
     },
     '/faq': {
       title: 'Equalizer 19 – FAQ | KodiniTools',
+      h1: en.faq_title,
       description:
         'Answers about Equalizer 19: bands and presets, compressor, recording, browser support and privacy.',
     },
