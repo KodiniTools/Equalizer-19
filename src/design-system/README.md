@@ -27,8 +27,12 @@ Seit 2026-12-03 tragen Equalizer-Konsole, Pegelanzeige und Player-Leiste den Kon
 Interaktiven Audioequalizers (`KodiniTools/Interaktiver-Audioequalizer`, `kodini-console-stage5.css`).
 Die Tokengruppen `--console-*` (Anthrazit-Fläche, Tasten), `--screen-*` (Spektrum-Display),
 `--knob-*` (goldene Reglerköpfe), `--rail-*` (dunkle Schienen, blaue Füllung) und `--plate-*`
-(gebürstete Metallplatte, dB-Täfelchen, Frequenzleiste) stehen in beiden Themes mit denselben
-Werten, nur `--console-shadow` ist im Light-Theme wärmer und schwächer. Die Seitenpaneele
+(gebürstete Metallplatte, dB-Täfelchen, Frequenzleiste) sind im Dark-Theme anthrazit. Seit
+2026-12-06 ist die Konsole im Light-Theme hell: warmes Weiß, dunkelblaue Schrift, Dunkelgold
+`#7a5218`, papierweißer Bildschirm, helle Schienen mit blauer Füllung. Reglerköpfe bleiben gold,
+die Metallplatte silbern. Die Werte halten WCAG 2.2 AA (Text 4.5:1, Bedienelemente und Grafik
+3:1); `__tests__/consoleContrast.spec.ts` prüft das. Im Kontrastmodus (`prefers-contrast: high`)
+werden gedämpfter Text, Tastenrand und Bildschirmrand dunkler. Die Seitenpaneele
 (`UiPanel`) bleiben in den Theme-Farben. `--font-mono` zeigt auf `--font-sans`: Zahlen laufen
 ebenfalls in Supreme Regular, die Aufrufer behalten den Namen.
 
