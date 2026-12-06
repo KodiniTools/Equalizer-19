@@ -36,7 +36,7 @@
     font-family: var(--font-mono);
     font-variant-numeric: tabular-nums;
     font-size: 13px;
-    color: var(--text-primary);
+    color: var(--console-text);
     background: rgba(239, 68, 68, 0.15);
     padding: 4px 8px;
     border-radius: 6px;
