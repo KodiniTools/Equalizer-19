@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest'
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { mount } from '@vue/test-utils'
 import { i18nStub } from '../../../__tests__/i18nStub'
 import RecorderTime from '../RecorderTime.vue'
@@ -42,6 +44,15 @@ describe('Recorder-Teile', () => {
 
     await wrapper.setProps({ isRecording: false, isPaused: false })
     expect(wrapper.find('.rec-btn.pause').exists()).toBe(false)
+  })
+
+  it('RecorderTime nutzt die Konsolen-Textfarbe (sonst dunkel auf dunkler Leiste im hellen Theme)', () => {
+    // Regression: die Player-Leiste ist seit dem Konsolen-Look in beiden Themes dunkel,
+    // --text-primary ist im hellen Theme aber dunkel und machte die Aufnahmedauer unsichtbar.
+    const source = readFileSync(join(__dirname, '..', 'RecorderTime.vue'), 'utf8')
+    const style = source.slice(source.indexOf('<style'))
+    expect(style).toContain('color: var(--console-text)')
+    expect(style).not.toContain('var(--text-primary)')
   })
 
   it('RecorderTime formatiert Sekunden als mm:ss', () => {
