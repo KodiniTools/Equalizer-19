@@ -88,9 +88,9 @@ test('alternatesFor lists de, en (?lang=en) and x-default', () => {
 })
 
 test('pageMeta returns German by default and English for en', () => {
-  assert.match(pageMeta('/', 'de').title, /^Equalizer online/)
+  assert.match(pageMeta('/', 'de').title, /^Online-Equalizer/)
   assert.match(pageMeta('/', 'en').title, /^Online Equalizer/)
-  assert.match(pageMeta('/', 'fr').title, /^Equalizer online/)
+  assert.match(pageMeta('/', 'fr').title, /^Online-Equalizer/)
   assert.equal(pageMeta('/faq', 'en').canonical, `${SITE_BASE}/faq?lang=en`)
   assert.equal(pageMeta('/faq', 'de').canonical, `${SITE_BASE}/faq`)
 })
