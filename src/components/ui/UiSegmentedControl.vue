@@ -168,6 +168,14 @@
   .ui-segmented--accent .ui-segmented__option.is-active {
     background: var(--button-grad);
     color: var(--on-button);
+    -webkit-text-stroke: 1px var(--on-button-stroke);
+  }
+
+  @supports (paint-order: stroke fill) {
+    .ui-segmented--accent .ui-segmented__option.is-active {
+      -webkit-text-stroke-width: 2px;
+      paint-order: stroke fill;
+    }
   }
 
   .ui-segmented--surface .ui-segmented__option {

@@ -165,14 +165,20 @@ describe('tokens.ts', () => {
   })
 })
 
-describe('Button-Verlauf (dreistufig, dunkelgold)', () => {
+describe('Button-Verlauf (dreistufig, hellgold)', () => {
   it.each([
-    ['dark', dark],
-    ['light', light],
-  ])('%s: --button-grad und Hover vorhanden, weiße Schrift bleibt lesbar', (_name, vars) => {
-    expect(vars.get('--button-grad')).toContain('#9c6c26')
-    expect(vars.get('--button-grad')?.match(/#[0-9a-f]{6}/gi)).toHaveLength(3)
-    expect(vars.get('--button-grad-hover')).toContain('#8c5f1f')
-    expect(vars.get('--on-button')).toBe('#ffffff')
-  })
+    ['dark', dark, '#2a1a04', 'transparent'],
+    ['light', light, '#ffffff', '#2a1a04'],
+  ])(
+    '%s: --button-grad und Hover vorhanden, Schrift und Umriss je Theme',
+    (_name, vars, text, stroke) => {
+      expect(vars.get('--button-grad')).toContain('#f7dca0')
+      expect(vars.get('--button-grad')?.match(/#[0-9a-f]{6}/gi)).toHaveLength(3)
+      expect(vars.get('--button-grad-hover')?.match(/#[0-9a-f]{6}/gi)).toHaveLength(3)
+      expect(vars.get('--on-button')).toBe(text)
+      expect(vars.get('--on-button-stroke')).toBe(stroke)
+      expect(vars.get('--on-button-icon')).toBe('#2a1a04')
+      expect(vars.get('--button-bg')).toBe('#7a5218')
+    }
+  )
 })

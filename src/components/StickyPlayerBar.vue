@@ -283,17 +283,17 @@
     gap: 6px;
     flex-shrink: 0;
   }
-  /* Dateiauswahl: dunkelgoldene Tasten wie im Interaktiven Audioequalizer */
+  /* Dateiauswahl: goldene Tasten (Icon ohne Text, deshalb --on-button-icon) */
   .upload-group .ui-button {
     border-color: var(--button-bg);
     border-radius: 12px;
     background: var(--button-grad);
-    color: var(--on-button);
+    color: var(--on-button-icon);
   }
   .upload-group .ui-button:hover:not(:disabled) {
     border-color: var(--button-bg-hover);
     background: var(--button-grad-hover);
-    color: var(--on-button);
+    color: var(--on-button-icon);
   }
 
   /* ---- Track info ---- */
