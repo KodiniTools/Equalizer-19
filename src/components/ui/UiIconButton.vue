@@ -39,6 +39,14 @@
     padding: 0;
   }
 
+  /* Auf der goldenen Fläche (primary/outline/„an“) bleibt das Icon in beiden Themes
+     dunkel: ein Icon kann den Schrift-Umriss des Light-Themes nicht tragen */
+  .ui-icon-button.ui-button--primary,
+  .ui-icon-button.ui-button--outline,
+  .ui-icon-button.is-on:not(.ui-button--ghost) {
+    color: var(--on-button-icon);
+  }
+
   .ui-icon-button--sm {
     width: 30px;
   }

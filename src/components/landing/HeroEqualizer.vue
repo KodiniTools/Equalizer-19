@@ -194,6 +194,7 @@
     border-color: var(--knob-border);
     background: var(--knob-fill);
     color: var(--on-knob);
+    -webkit-text-stroke: 0;
   }
 
   .heq-chip.is-on:hover:not(:disabled) {

@@ -22,8 +22,8 @@
   /**
    * Textbutton des Design-Systems. Ersetzt das frühere globale .btn-System.
    *
-   * - `variant`: secondary (Standard, neutrale Fläche) · primary · outline (beide dunkles
-   *   Gold mit weißem Text, --button-bg) · ghost · danger
+   * - `variant`: secondary (Standard, neutrale Fläche) · primary · outline (beide helles
+   *   Gold, --button-grad; Schrift dunkel bzw. im Light-Theme weiß mit Umriss) · ghost · danger
    * - `size`: sm (30 px) · md (36 px) · lg (44 px)
    * - `pressed`: true/false setzt aria-pressed und den Zustand „an“ (.is-on);
    *   primary/secondary werden dann zur Akzentfläche, ghost zur getönten Fläche
@@ -114,12 +114,31 @@
   }
 
   /* ---- Varianten ---- */
-  /* Primär und Outline: die eine Button-Farbe (dunkles Gold, weißer Text) */
+  /* Primär und Outline: die eine Button-Farbe (helles Gold); die Schrift ist im
+     Dark-Theme dunkel, im Light-Theme weiß mit 1-px-Umriss (--on-button-stroke) */
   .ui-button--primary,
   .ui-button--outline {
     background: var(--button-grad);
     border-color: var(--button-bg);
     color: var(--on-button);
+  }
+
+  /* Schrift-Umriss im Light-Theme (--on-button-stroke, im Dark-Theme transparent):
+     ohne paint-order liegt der 1-px-Strich halb auf dem Buchstaben; mit paint-order
+     wird er hinter die Füllung gemalt, 2 px ergeben dann 1 px sichtbaren Umriss. */
+  .ui-button--primary,
+  .ui-button--outline,
+  .ui-button.is-on {
+    -webkit-text-stroke: 1px var(--on-button-stroke);
+  }
+
+  @supports (paint-order: stroke fill) {
+    .ui-button--primary,
+    .ui-button--outline,
+    .ui-button.is-on {
+      -webkit-text-stroke-width: 2px;
+      paint-order: stroke fill;
+    }
   }
 
   .ui-button--primary:hover:not(:disabled),
@@ -203,6 +222,7 @@
     background: color-mix(in srgb, var(--accent-primary) 20%, transparent);
     border-color: transparent;
     color: var(--accent-primary);
+    -webkit-text-stroke: 0;
     box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent-primary) 55%, transparent);
   }
 

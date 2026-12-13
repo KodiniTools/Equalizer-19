@@ -51,16 +51,21 @@
   --shadow-overlay: rgba(0, 0, 0, 0.45); /* Schatten schwebender Flächen (Dialoge) */
   --overlay-backdrop: rgba(0, 0, 0, 0.55); /* Abdunkelung hinter Dialogen */
   /* Header surfaces (HeroNav, App-Topbar, FAQ) and the one button colour:
-     dark gold with white text in both themes (Etappe 2) */
+     light gold (the knob gold) in both themes. Dark: dark text #2a1a04
+     (6.9-12.6:1 on every gradient stop), no outline. --button-bg is the
+     border and solid fallback, --on-button-icon the colour of icon-only
+     buttons (always dark, an icon cannot carry a text outline). */
   --header-bg: color-mix(in srgb, var(--secondary-bg) 96%, transparent);
-  --button-bg: #8f6320;
-  --button-bg-hover: #a8762a;
-  --on-button: #ffffff;
+  --button-bg: #7a5218;
+  --button-bg-hover: #8f6320;
+  --on-button: #2a1a04;
+  --on-button-stroke: transparent;
+  --on-button-icon: #2a1a04;
   --hero-title-accent: #8f6320;
   --hero-title-blue: #48a0d8;
   --hero-lead: #69d7e9;
-  --button-grad: linear-gradient(180deg, #9c6c26 0%, #7a5218 45%, #4a2f0a 100%);
-  --button-grad-hover: linear-gradient(180deg, #8c5f1f 0%, #6a4614 45%, #402908 100%);
+  --button-grad: linear-gradient(180deg, #f7dca0 0%, #d9a856 45%, #cf9d4a 100%);
+  --button-grad-hover: linear-gradient(180deg, #fbe5b4 0%, #e2b465 45%, #d9a856 100%);
   /* EQ band colours: boost in the brand accent, cut in the secondary accent.
      Traffic-light colours stay reserved for meters and status. */
   --eq-boost: var(--accent-primary);
@@ -153,14 +158,21 @@
   --shadow-overlay: rgba(0, 0, 0, 0.45);
   --overlay-backdrop: rgba(0, 0, 0, 0.55);
   --header-bg: color-mix(in srgb, var(--secondary-bg) 96%, transparent);
-  --button-bg: #8f6320;
-  --button-bg-hover: #755019;
+  /* Buttons: same light gold as in the dark theme. Light: white text with a
+     1 px outline #2a1a04 (WCAG 2.2 "contrast ratio", note 5: a narrow border
+     counts as part of the letter; outline on gold 6.9-12.6:1, white on outline
+     16.8:1). Border #7a5218 separates the surface from light pages (>= 5.9:1,
+     1.4.11). Icon-only buttons stay dark on gold (--on-button-icon). */
+  --button-bg: #7a5218;
+  --button-bg-hover: #6b4a12;
   --on-button: #ffffff;
+  --on-button-stroke: #2a1a04;
+  --on-button-icon: #2a1a04;
   --hero-title-accent: #8f6320;
   --hero-title-blue: #0058a0;
   --hero-lead: #086a80;
-  --button-grad: linear-gradient(180deg, #9c6c26 0%, #7a5218 45%, #4a2f0a 100%);
-  --button-grad-hover: linear-gradient(180deg, #8c5f1f 0%, #6a4614 45%, #402908 100%);
+  --button-grad: linear-gradient(180deg, #f7dca0 0%, #d9a856 45%, #cf9d4a 100%);
+  --button-grad-hover: linear-gradient(180deg, #f3d28c 0%, #cf9d4a 45%, #c48f3a 100%);
   /* EQ band colours follow the accents (explicit per theme, like tokens.json) */
   --eq-boost: var(--accent-primary);
   --eq-cut: var(--accent-secondary);

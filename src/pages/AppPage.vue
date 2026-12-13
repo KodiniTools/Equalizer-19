@@ -280,7 +280,7 @@
     height: 28px;
     border-radius: 8px;
     background: var(--hero-title-blue);
-    color: var(--on-button);
+    color: var(--on-accent);
     font-size: 12px;
     font-weight: 400;
     letter-spacing: -0.02em;
