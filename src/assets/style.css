@@ -291,13 +291,11 @@ body.has-sticky-player {
   background: var(--nav-bg);
 }
 
-/* Buttons of the partial (theme toggle, language switch) in the app's button
-   colour: light gold, dark text in the dark theme, white text with a 1 px
-   outline in the light theme (see UiButton). The theme toggle is an icon only,
-   so it takes the icon colour. :root lifts the specificity above the partial's
-   [data-theme=dark] rules. */
-:root .global-nav .global-nav-theme-toggle,
-:root .global-nav .global-nav-lang-btn.active {
+/* Theme toggle of the partial in the app's button colour (see UiButton); it is
+   an icon only, so it takes the icon colour. :root lifts the specificity above
+   the partial's [data-theme=dark] rules. The language switch
+   (.global-nav-lang-*) is styled centrally in the Home partial only. */
+:root .global-nav .global-nav-theme-toggle {
   background: var(--button-grad);
   border-color: var(--button-bg);
   color: var(--on-button);
@@ -309,15 +307,7 @@ body.has-sticky-player {
   -webkit-text-stroke: 0;
 }
 
-@supports (paint-order: stroke fill) {
-  :root .global-nav .global-nav-lang-btn.active {
-    -webkit-text-stroke-width: 2px;
-    paint-order: stroke fill;
-  }
-}
-
-:root .global-nav .global-nav-theme-toggle:hover,
-:root .global-nav .global-nav-lang-btn.active:hover {
+:root .global-nav .global-nav-theme-toggle:hover {
   background: var(--button-grad-hover);
   border-color: var(--button-bg-hover);
   color: var(--on-button);
