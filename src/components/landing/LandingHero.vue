@@ -43,7 +43,7 @@
 
   /**
    * The title is coloured in two parts, split after the first comma
-   * ("Professioneller Klang," / " direkt im Browser"). The space after the comma
+   * ("Online-Equalizer mit 19 Bändern," / " direkt im Browser"). The space after the comma
    * stays at the start of the second part, so the spans need no whitespace
    * between them in the template. Without a comma the whole title takes the
    * first colour.
