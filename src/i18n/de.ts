@@ -35,11 +35,11 @@ const de = {
   lp_fact_bits_value: '32 Bit',
   lp_fact_bits: 'Float-WAV, verlustfrei aufgenommen',
   lp_fact_uploads: 'Uploads – alles bleibt lokal',
-  lp_intro_title: 'Online-Equalizer: Datei laden, Klang anpassen, Ergebnis speichern',
+  lp_intro_title: 'Online-Equalizer mit Aufnahme: Klang anpassen und als WAV speichern',
   lp_intro_p1:
     'Mit diesem Online-Equalizer bearbeitest du Musik, Podcasts oder Sprachaufnahmen direkt im Browser. Lade eine Audiodatei, stelle die 19 Bänder von 20 Hz bis 20 kHz ein oder wähle ein Preset und höre die Änderung sofort. Der Kompressor gleicht Lautstärkesprünge aus.',
   lp_intro_p2:
-    'Das Ergebnis speicherst du als WAV: über den Offline-Export, der schneller als in Echtzeit rechnet, oder über die Aufnahme, die auch Live-Quellen wie den Ton deines PCs erfasst. Alles läuft lokal auf deinem Gerät.',
+    'Die Aufnahme speichert den bearbeiteten Klang mit allen Effekten als WAV mit 16, 24 oder 32 Bit oder als kleine WebM-Datei. Sie funktioniert auch mit Live-Quellen: dem Ton deines PCs, etwa von YouTube oder Spotify, einem Mikrofon oder Line-In. Für einzelne Dateien rechnet der Offline-Export das Ergebnis schneller als in Echtzeit. Alles läuft lokal auf deinem Gerät.',
   lp_intro_other:
     'Du möchtest nur Musik mit Equalizer hören, mit Visualisierung und Playlist, ohne etwas zu speichern? Dafür ist der',
   lp_intro_other_link: 'Interaktive Audio-Equalizer',

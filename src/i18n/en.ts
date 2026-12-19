@@ -33,11 +33,11 @@ const en: Record<TranslationKey, string> = {
   lp_fact_bits_value: '32-bit',
   lp_fact_bits: 'Float WAV, recorded losslessly',
   lp_fact_uploads: 'Uploads – everything stays local',
-  lp_intro_title: 'Online equalizer: load a file, shape the sound, save the result',
+  lp_intro_title: 'Online equalizer with recording: shape the sound, save it as WAV',
   lp_intro_p1:
     'With this online equalizer you edit music, podcasts or voice recordings right in your browser. Load an audio file, adjust the 19 bands from 20 Hz to 20 kHz or pick a preset, and hear the change instantly. The compressor evens out jumps in volume.',
   lp_intro_p2:
-    'You save the result as WAV: with the offline export, which renders faster than real time, or with the recording, which also captures live sources such as your PC audio. Everything runs locally on your device.',
+    'The recording saves the processed sound with all effects as 16, 24 or 32-bit WAV or as a small WebM file. It also works with live sources: your PC audio, for example from YouTube or Spotify, a microphone or line-in. For single files, the offline export renders the result faster than real time. Everything runs locally on your device.',
   lp_intro_other:
     'Just want to listen to music with an equalizer, with visualization and a playlist, without saving anything? That is what the',
   lp_intro_other_link: 'Interactive Audio Equalizer',
