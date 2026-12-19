@@ -17,7 +17,7 @@ const en: Record<TranslationKey, string> = {
 
   // Landing page
   lp_eyebrow: 'Free · In your browser · No installation',
-  lp_title: 'Professional sound, right in your browser',
+  lp_title: 'Online equalizer with 19 bands, right in your browser',
   lp_subtitle:
     '19-band equalizer, compressor and lossless recording – all processing happens on your device. No uploads, no sign-up.',
   lp_cta_start: 'Launch app',
@@ -33,6 +33,16 @@ const en: Record<TranslationKey, string> = {
   lp_fact_bits_value: '32-bit',
   lp_fact_bits: 'Float WAV, recorded losslessly',
   lp_fact_uploads: 'Uploads – everything stays local',
+  lp_intro_title: 'Online equalizer: load a file, shape the sound, save the result',
+  lp_intro_p1:
+    'With this online equalizer you edit music, podcasts or voice recordings right in your browser. Load an audio file, adjust the 19 bands from 20 Hz to 20 kHz or pick a preset, and hear the change instantly. The compressor evens out jumps in volume.',
+  lp_intro_p2:
+    'You save the result as WAV: with the offline export, which renders faster than real time, or with the recording, which also captures live sources such as your PC audio. Everything runs locally on your device.',
+  lp_intro_other:
+    'Just want to listen to music with an equalizer, with visualization and a playlist, without saving anything? That is what the',
+  lp_intro_other_link: 'Interactive Audio Equalizer',
+  lp_intro_other_href: '/audioequalizer/?lang=en',
+  lp_intro_other_end: ' is for.',
   lp_modules_title: 'Four tools, one signal chain',
   lp_modules_subtitle:
     'Audio input, equalizer, compressor and recorder work together in real time – you hear every change instantly.',

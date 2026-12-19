@@ -6,6 +6,7 @@
     <!-- Sections live in components/landing/; each brings its own styles -->
     <LandingHero />
     <LandingFacts />
+    <LandingIntro />
     <LandingSignalChain />
     <LandingSteps />
     <LandingDetails />
@@ -18,6 +19,7 @@
   import HeroNav from '../components/landing/HeroNav.vue'
   import LandingHero from '../components/landing/LandingHero.vue'
   import LandingFacts from '../components/landing/LandingFacts.vue'
+  import LandingIntro from '../components/landing/LandingIntro.vue'
   import LandingSignalChain from '../components/landing/LandingSignalChain.vue'
   import LandingSteps from '../components/landing/LandingSteps.vue'
   import LandingDetails from '../components/landing/LandingDetails.vue'
