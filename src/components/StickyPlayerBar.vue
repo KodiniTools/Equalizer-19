@@ -43,7 +43,7 @@
     <div class="sp-body">
       <!-- LEFT: Upload + track info -->
       <div class="sp-section sp-left">
-        <div class="upload-group">
+        <div class="upload-group" :class="{ 'needs-files': needsFiles }">
           <UiIconButton :label="t.player_select_files" @click="triggerFileSelect">
             <AppIcon name="file-audio" />
           </UiIconButton>
@@ -149,6 +149,9 @@
 
   const { tracks, currentTrack, hasTrack, hasPlaylist } = storeToRefs(playlistStore)
   const { progress, formattedCurrentTime, formattedDuration, error } = storeToRefs(audioPlayer)
+
+  /** Hinweis-Puls auf den Upload-Tasten, solange weder Dateien geladen noch ein Live-Eingang aktiv ist */
+  const needsFiles = computed(() => !hasPlaylist.value && !inputSource?.isActive.value)
 
   const trackCountLabel = computed(() =>
     tracks.value.length === 1
@@ -294,6 +297,29 @@
     border-color: var(--button-bg-hover);
     background: var(--button-grad-hover);
     color: var(--on-button-icon);
+  }
+  /* Solange keine Datei geladen ist: dezent pulsierender Ring in der Zweitfarbe
+     (Cyan/Petrol) um beide Tasten; endet mit dem ersten Titel oder Live-Eingang */
+  .upload-group.needs-files .ui-button {
+    animation: upload-hint 2s ease-in-out infinite;
+  }
+  .upload-group.needs-files .ui-button:focus-visible {
+    animation: none;
+  }
+  @keyframes upload-hint {
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent-secondary) 0%, transparent);
+    }
+    50% {
+      box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent-secondary) 50%, transparent);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .upload-group.needs-files .ui-button {
+      animation: none;
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-secondary) 45%, transparent);
+    }
   }
 
   /* ---- Track info ---- */
