@@ -5,6 +5,7 @@ import { ref } from 'vue'
 import { i18nStub } from '../../__tests__/i18nStub'
 import StickyPlayerBar from '../StickyPlayerBar.vue'
 import { usePlaylistStore, createTrack } from '../../stores/playlist'
+import { usePlayerStore } from '../../stores/player'
 
 vi.mock('../../composables/useOutputRecorder', () => ({
   useOutputRecorder: () => ({
@@ -52,5 +53,25 @@ describe('StickyPlayerBar: Hinweis-Puls auf den Upload-Tasten', () => {
   it('pulsiert nicht, wenn ein Live-Eingang aktiv ist', () => {
     const wrapper = mountBar(true)
     expect(wrapper.find('.upload-group').classes()).not.toContain('needs-files')
+  })
+})
+
+describe('StickyPlayerBar: Laden ohne Autoplay', () => {
+  beforeEach(() => setActivePinia(createPinia()))
+
+  it('fügt gewählte Dateien der Playlist hinzu, startet aber keine Wiedergabe', async () => {
+    vi.useFakeTimers()
+    vi.stubGlobal('URL', { createObjectURL: () => 'blob:x', revokeObjectURL: () => {} })
+    const player = usePlayerStore()
+    const play = vi.spyOn(player, 'play')
+    const wrapper = mountBar()
+    const input = wrapper.find('input[type="file"]:not([webkitdirectory])')
+    const file = new File(['x'], 'a.mp3', { type: 'audio/mpeg' })
+    Object.defineProperty(input.element, 'files', { value: [file] })
+    await input.trigger('change')
+    vi.runAllTimers()
+    expect(usePlaylistStore().tracks).toHaveLength(1)
+    expect(play).not.toHaveBeenCalled()
+    vi.useRealTimers()
   })
 })

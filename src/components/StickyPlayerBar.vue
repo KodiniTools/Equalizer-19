@@ -168,19 +168,19 @@
       6000
     )
   })
-  const { addFiles, play, seekToPercent } = audioPlayer
+  const { addFiles, seekToPercent } = audioPlayer
 
   // ---- File selection / drag & drop ----
-  // Add files to the playlist, start playback and announce the new tracks
-  function addAndPlay(files: File[]): void {
-    const tracks = addFiles(files)
+  // Add files to the playlist and announce them. No autoplay: the first track is
+  // only loaded (paused); playback starts when the user presses Play or picks a track.
+  function addToPlaylist(files: File[]): void {
+    addFiles(files)
     emit('files-selected', files)
-    if (tracks.length > 0) setTimeout(() => play(), 100)
     notify(t.value.player_tracks_added.replace('{count}', String(files.length)), 'success')
   }
 
   const { isDragOver, onDragOver, onDragLeave, handleFileSelect, handleDrop } =
-    useFileDrop(addAndPlay)
+    useFileDrop(addToPlaylist)
 
   function triggerFileSelect(): void {
     fileInput.value?.click()
