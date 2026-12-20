@@ -57,12 +57,12 @@ const de = {
   lp_mod_eq_title: 'Equalizer',
   lp_mod_eq_desc: 'Forme den Klang mit 19 fein abgestuften Bändern.',
   lp_mod_eq_1: '±12 dB pro Band',
-  lp_mod_eq_2: '10 Presets und eigene Presets',
+  lp_mod_eq_2: '21 Presets und eigene Presets',
   lp_mod_eq_3: 'Bypass für den direkten A/B-Vergleich',
   lp_mod_comp_title: 'Kompressor',
   lp_mod_comp_desc: 'Bändigt Pegelspitzen und sorgt für einen dichten, gleichmäßigen Klang.',
   lp_mod_comp_1: 'Threshold, Ratio, Knee, Attack, Release',
-  lp_mod_comp_2: '15 Presets von Podcast bis Limiter',
+  lp_mod_comp_2: '25 Presets von Podcast bis Limiter',
   lp_mod_comp_3: 'Pegel-Meter für Ein- und Ausgang',
   lp_mod_rec_title: 'Aufnahme & Export',
   lp_mod_rec_desc: 'Nimmt das bearbeitete Signal auf – mit allen Effekten.',
@@ -136,7 +136,7 @@ const de = {
     'Die 19 Bänder sind logarithmisch in etwa Halboktav-Schritten verteilt und decken den gesamten Hörbereich von 20 Hz bis 20 kHz ab. Jedes Band kann um -12 bis +12 dB angepasst werden, um die Klangcharakteristik präzise zu formen.',
   faq_eq_q2: 'Was bewirken die verschiedenen Presets?',
   faq_eq_a2:
-    "Die Presets sind vorkonfigurierte EQ-Kurven für verschiedene Musikgenres. 'Rock' betont Bässe und Höhen, 'Bass Boost' verstärkt tiefe Frequenzen, 'V-Shape' hebt Bässe und Höhen an, während Mitten abgesenkt werden. Eigene Einstellungen kannst du über das Speichern-Symbol als Preset sichern; sie bleiben im Browser erhalten.",
+    "Die Presets sind vorkonfigurierte EQ-Kurven für verschiedene Musikgenres, von Rock und Pop über Hip-Hop, Metal und Jazz bis Reggae und Lounge. 'Rock' betont Bässe und Höhen, 'Bass Boost' verstärkt tiefe Frequenzen, 'V-Shape' hebt Bässe und Höhen an, während Mitten abgesenkt werden. Eigene Einstellungen kannst du über das Speichern-Symbol als Preset sichern; sie bleiben im Browser erhalten.",
   faq_eq_q3: 'Was macht der Bypass-Button?',
   faq_eq_a3:
     'Der Bypass-Button umgeht den Equalizer vorübergehend, sodass du den Unterschied zwischen bearbeitetem und unbearbeitetem Audio hören kannst. Das ist nützlich, um deine Einstellungen zu überprüfen.',
