@@ -102,7 +102,20 @@
   // Unique ids keep the SVG clip paths from colliding if the demo renders twice.
   const uid = `heq-${Math.random().toString(36).slice(2, 8)}`
 
-  const presetNames = Object.keys(EQ_PRESETS)
+  /** Demo chips: a representative selection, the app itself offers all presets */
+  const HERO_PRESETS = [
+    'Flat',
+    'Rock',
+    'Pop',
+    'Jazz',
+    'Classical',
+    'Electronic',
+    'Hip-Hop',
+    'Metal',
+    'Bass Boost',
+    'V-Shape',
+  ]
+  const presetNames = HERO_PRESETS.filter((name) => name in EQ_PRESETS)
   const activePreset = ref<string | null>(props.initialPreset)
   const gains = ref<number[]>([...(EQ_PRESETS[props.initialPreset] || EQ_PRESETS.Flat)])
 

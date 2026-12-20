@@ -55,12 +55,12 @@ const en: Record<TranslationKey, string> = {
   lp_mod_eq_title: 'Equalizer',
   lp_mod_eq_desc: 'Shape your sound with 19 finely spaced bands.',
   lp_mod_eq_1: '±12 dB per band',
-  lp_mod_eq_2: '10 presets plus your own',
+  lp_mod_eq_2: '21 presets plus your own',
   lp_mod_eq_3: 'Bypass for instant A/B comparison',
   lp_mod_comp_title: 'Compressor',
   lp_mod_comp_desc: 'Tames peaks for a dense, even sound.',
   lp_mod_comp_1: 'Threshold, ratio, knee, attack, release',
-  lp_mod_comp_2: '15 presets from podcast to limiter',
+  lp_mod_comp_2: '25 presets from podcast to limiter',
   lp_mod_comp_3: 'Input and output level meters',
   lp_mod_rec_title: 'Recording & export',
   lp_mod_rec_desc: 'Records the processed signal – with every effect applied.',
@@ -130,7 +130,7 @@ const en: Record<TranslationKey, string> = {
     'The 19 bands are spaced logarithmically in roughly half-octave steps and cover the full audible range from 20 Hz to 20 kHz. Each band can be adjusted from -12 to +12 dB to precisely shape the sound character.',
   faq_eq_q2: 'What do the different presets do?',
   faq_eq_a2:
-    "The presets are preconfigured EQ curves for different music genres. 'Rock' emphasizes bass and highs, 'Bass Boost' enhances low frequencies, 'V-Shape' boosts bass and treble while cutting mids. You can save your own settings as a preset via the save icon; they are kept in your browser.",
+    "The presets are preconfigured EQ curves for different music genres, from rock and pop through hip-hop, metal and jazz to reggae and lounge. 'Rock' emphasizes bass and highs, 'Bass Boost' enhances low frequencies, 'V-Shape' boosts bass and treble while cutting mids. You can save your own settings as a preset via the save icon; they are kept in your browser.",
   faq_eq_q3: 'What does the Bypass button do?',
   faq_eq_a3:
     'The Bypass button temporarily bypasses the equalizer, allowing you to hear the difference between processed and unprocessed audio. This is useful for checking your settings.',

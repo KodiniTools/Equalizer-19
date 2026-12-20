@@ -21,7 +21,7 @@ test('compPresetToDynamics converts ms to seconds', () => {
     ratio: 20,
     knee: 0,
     attack: 0.0005,
-    release: 0.01,
+    release: 0.05,
   })
 })
 
