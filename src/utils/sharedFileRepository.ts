@@ -1,7 +1,8 @@
 /**
  * Shared File Repository – IndexedDB bridge between KodiniTools apps.
  *
- * The converter and the audio cutter write audio blobs here; receiving
+ * The converter, the audio cutter and the drop zone on the KodiniTools
+ * homepage („startseite“, repo Kodinitools-Home) write audio blobs here; receiving
  * tools (Visualizer, Normalisierer, Equalizer) read from the same store
  * when opened with ?source=<tool>.
  */
@@ -11,7 +12,11 @@ const STORE_NAME = 'audio-files'
 const DB_VERSION = 1
 
 /** Tools whose hand-over (?source=<tool>) the Equalizer accepts. */
-export const RECEIVABLE_SOURCES: readonly string[] = ['audiokonverter', 'audio-cutter']
+export const RECEIVABLE_SOURCES: readonly string[] = [
+  'audiokonverter',
+  'audio-cutter',
+  'startseite',
+]
 
 /** A file to hand over to another tool. */
 export interface ShareableFile {
