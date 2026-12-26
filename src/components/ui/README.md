@@ -70,7 +70,7 @@ Die Optik horizontaler Regler (Spur 4 px, Daumen 12 px, auf Smartphones 16 px) l
 <style scoped src="./ui/range.css"></style>
 ```
 
-Die vertikalen Regler in `landing/HeroEqualizer.vue` und die Kurvenpunkte in `equalizer/EqCurveEditor.vue` haben weiterhin eigene Styles.
+Die Kurvenpunkte in `equalizer/EqCurveEditor.vue` haben weiterhin eigene Styles.
 
 ## Beispiel
 

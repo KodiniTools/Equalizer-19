@@ -86,7 +86,7 @@ Equalizer-19/
 │   │   ├── ui/                 # Design-System-Komponenten: UiButton, UiIconButton, UiSwitch, SliderField,
 │   │   │                       #   UiSegmentedControl, UiPanel, UiDialog, UiToast (+ range.css, README, Tests)
 │   │   ├── landing/            # Abschnitte der Landing-Page (Hero, Facts, Signalkette, Schritte, Details,
-│   │   │                       #   Blog, CTA), HeroNav, HeroEqualizer, landing.css
+│   │   │                       #   Blog, CTA), HeroNav, HeroVideo, landing.css
 │   │   ├── equalizer/          # Teile des Equalizers: EqPresetControls, EqPresetForm, EqCurveEditor
 │   │   ├── recorder/           # Teile der Aufnahme: RecorderTime, RecorderSettings, RecorderButtons,
 │   │   │                       #   CountdownOverlay, DownloadDialog

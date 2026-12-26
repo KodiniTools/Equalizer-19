@@ -79,7 +79,7 @@ Equalizer-19/
 │   │
 │   ├── components/         # Vue-Komponenten
 │   │   ├── ui/                        # Design-System-Komponenten (UiButton, UiIconButton, UiSwitch, SliderField, UiKnob, UiSegmentedControl, UiPanel, UiDialog, UiToast), README
-│   │   ├── landing/                   # Abschnitte der Landing-Page (LandingHero, LandingFacts, LandingSignalChain, LandingSteps, LandingDetails, LandingBlog, LandingCta), HeroNav, HeroEqualizer, landing.css
+│   │   ├── landing/                   # Abschnitte der Landing-Page (LandingHero, LandingFacts, LandingSignalChain, LandingSteps, LandingDetails, LandingBlog, LandingCta), HeroNav, HeroVideo, landing.css
 │   │   ├── equalizer/                 # Teile des Equalizers: EqPresetControls (Kopfzeile), EqPresetForm (Preset speichern), EqCurveEditor (Kurve mit ziehbaren Punkten + Live-Spektrum)
 │   │   ├── recorder/                  # Teile der Aufnahme: RecorderTime, RecorderSettings, RecorderButtons, CountdownOverlay, DownloadDialog
 │   │   ├── __tests__/                 # Komponententests (Vitest), auch in ui/, landing/, equalizer/, recorder/

@@ -1,6 +1,6 @@
 /* Hero layout (Etappe 1 des Studio-Looks).
-   Desktop: Text links (Kopf + Rumpf), interaktive Demo rechts über beide Zeilen.
-   Schmal (≤ 960px): Kopf, dann Demo direkt unter dem Titel, dann Lead/Buttons/Trust. */
+   Desktop: Text links (Kopf + Rumpf), 3D-Video rechts über beide Zeilen.
+   Schmal (≤ 960px): Kopf, dann Video direkt unter dem Titel, dann Lead/Buttons/Trust. */
 .lp-hero {
   padding-block: clamp(38px, 8vw, 100px) clamp(32px, 5vw, 64px);
 }
