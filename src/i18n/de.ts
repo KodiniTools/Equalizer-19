@@ -27,9 +27,10 @@ const de = {
   lp_trust_uploads: '0 Uploads',
   lp_trust_account: 'Kein Konto nötig',
   lp_trust_browsers: 'Chrome · Firefox · Safari',
-  lp_demo_title: 'Probier es aus',
-  lp_demo_presets: 'Preset wählen',
-  lp_demo_custom: 'Eigene Kurve',
+  lp_video_label:
+    'Animation: 3D-Equalizer mit 19 goldenen Reglern, die zwischen mehreren Presets wechseln',
+  lp_video_play: 'Animation abspielen',
+  lp_video_pause: 'Animation anhalten',
   lp_fact_bands: 'EQ-Bänder von 20 Hz bis 20 kHz',
   lp_fact_presets: 'Presets für Equalizer und Kompressor',
   lp_fact_bits_value: '32 Bit',

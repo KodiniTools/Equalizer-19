@@ -15,15 +15,15 @@ import { getBlogArticlesNewestFirst } from '../../../data/blogArticles'
 const global = { provide: i18nStub(), stubs: { RouterLink: true } }
 
 describe('Landing-Abschnitte', () => {
-  it('LandingHero: Kopf, interaktive Demo, Rumpf in dieser Reihenfolge (Demo unter dem Titel auf schmalen Bildschirmen)', () => {
+  it('LandingHero: Kopf, 3D-Video, Rumpf in dieser Reihenfolge (Video unter dem Titel auf schmalen Bildschirmen)', () => {
     const wrapper = mount(LandingHero, {
-      global: { ...global, stubs: { ...global.stubs, HeroEqualizer: true } },
+      global: { ...global, stubs: { ...global.stubs, HeroVideo: true } },
     })
     const grid = wrapper.find('.lp-hero-grid')
     const order = [...grid.element.children].map((el) => el.className.split(' ')[0])
     expect(order).toEqual(['lp-hero-head', 'lp-demo', 'lp-hero-body'])
     expect(grid.find('.lp-hero-head h1').text()).toBe('lp_title')
-    expect(wrapper.findComponent({ name: 'HeroEqualizer' }).exists()).toBe(true)
+    expect(wrapper.findComponent({ name: 'HeroVideo' }).exists()).toBe(true)
     expect(grid.find('.lp-hero-body .lp-lead').text()).toBe('lp_subtitle')
   })
 
@@ -38,7 +38,7 @@ describe('Landing-Abschnitte', () => {
     const wrapper = mount(LandingHero, {
       global: {
         provide: { i18n: { t, currentLanguage: ref('de') } },
-        stubs: { RouterLink: true, HeroEqualizer: true },
+        stubs: { RouterLink: true, HeroVideo: true },
       },
     })
     expect(wrapper.find('h1 .lp-title-accent').text()).toBe('Klang,')

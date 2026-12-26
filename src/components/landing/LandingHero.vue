@@ -9,9 +9,9 @@
         </h1>
       </div>
 
-      <!-- Interactive product demo: the same presets the app ships with.
+      <!-- 3D loop of the equalizer (Blender).
            On narrow screens it moves directly under the title (grid areas). -->
-      <HeroEqualizer class="lp-demo" />
+      <HeroVideo class="lp-demo" />
 
       <div class="lp-hero-body">
         <p class="lp-lead">{{ t.lp_subtitle }}</p>
@@ -35,7 +35,7 @@
 <script setup lang="ts">
   import { computed } from 'vue'
   import AppIcon from '../AppIcon.vue'
-  import HeroEqualizer from './HeroEqualizer.vue'
+  import HeroVideo from './HeroVideo.vue'
   import { injectI18n } from '../../composables/useI18n'
   import { UiButton } from '../ui'
 
